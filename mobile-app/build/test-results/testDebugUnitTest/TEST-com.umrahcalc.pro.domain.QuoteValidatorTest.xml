@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrahcalc.pro.domain.QuoteValidatorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-04-21T21:03:47.458Z" hostname="DESKTOP-2LRN3D0" time="0.007">
+  <properties/>
+  <testcase name="noHotelsReturnsValidationError" classname="com.umrahcalc.pro.domain.QuoteValidatorTest" time="0.003"/>
+  <testcase name="departureAfterArrivalReturnsValidationError" classname="com.umrahcalc.pro.domain.QuoteValidatorTest" time="0.001"/>
+  <testcase name="zeroPaxReturnsValidationError" classname="com.umrahcalc.pro.domain.QuoteValidatorTest" time="0.0"/>
+  <testcase name="validQuoteReturnsNoErrors" classname="com.umrahcalc.pro.domain.QuoteValidatorTest" time="0.001"/>
+  <testcase name="negativeMarginReturnsValidationError" classname="com.umrahcalc.pro.domain.QuoteValidatorTest" time="0.001"/>
+  <testcase name="blankCustomerNameReturnsValidationError" classname="com.umrahcalc.pro.domain.QuoteValidatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

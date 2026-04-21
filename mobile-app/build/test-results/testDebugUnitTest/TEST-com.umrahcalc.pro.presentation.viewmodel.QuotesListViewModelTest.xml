@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-04-21T21:03:48.364Z" hostname="DESKTOP-2LRN3D0" time="0.247">
+  <properties/>
+  <testcase name="searchAndStatusFiltersApplyTogether" classname="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" time="0.145"/>
+  <testcase name="getExpiringQuotesReturnsOnlySentQuotesWithinThreeDays" classname="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" time="0.028"/>
+  <testcase name="deleteQuoteCallsRepositoryDelete" classname="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" time="0.019"/>
+  <testcase name="filterByStatusReturnsOnlySelectedStatus" classname="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" time="0.009"/>
+  <testcase name="loadQuotesUpdatesQuotesList" classname="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" time="0.032"/>
+  <testcase name="updateSearchFiltersByCustomerName" classname="com.umrahcalc.pro.presentation.viewmodel.QuotesListViewModelTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

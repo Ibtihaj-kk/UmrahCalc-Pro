@@ -1,0 +1,734 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.umrahcalc.pro"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Required for Supabase network calls and Stripe -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:5:5-67
+12-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:5:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:6:5-79
+13-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:6:22-76
+14    <uses-permission android:name="android.permission.WAKE_LOCK" />
+14-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:5-68
+14-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:22-65
+15    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+15-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:5-81
+15-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:22-78
+16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> <!-- See https://developer.android.com/training/package-visibility/declaring for more details. -->
+16-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:26:5-77
+16-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:26:22-74
+17    <queries>
+17-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:8:5-12:15
+18
+19        <!-- Added to check if Chrome is installed for browser-based payment authentication (e.g. 3DS1). -->
+20        <package android:name="com.android.chrome" />
+20-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:11:9-54
+20-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:11:18-51
+21        <!-- Needs to be explicitly declared on Android R+ -->
+22        <package android:name="com.google.android.apps.maps" />
+22-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:33:9-64
+22-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:33:18-61
+23    </queries>
+24
+25    <uses-feature
+25-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:26:5-28:35
+26        android:glEsVersion="0x00020000"
+26-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:27:9-41
+27        android:required="true" />
+27-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:28:9-32
+28
+29    <permission
+29-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+30        android:name="com.umrahcalc.pro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+30-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+31        android:protectionLevel="signature" />
+31-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+32
+33    <uses-permission android:name="com.umrahcalc.pro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+33-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+33-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+34
+35    <application
+35-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:8:5-34:19
+36        android:allowBackup="true"
+36-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:9:9-35
+37        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+37-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+38        android:debuggable="true"
+39        android:extractNativeLibs="false"
+40        android:label="UmrahCalc Pro"
+40-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:10:9-38
+41        android:supportsRtl="true"
+41-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:11:9-35
+42        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" >
+42-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:12:9-77
+43        <activity
+43-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:14:9-21:20
+44            android:name="com.umrahcalc.pro.MainActivity"
+44-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:15:13-41
+45            android:exported="true" >
+45-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:16:13-36
+46            <intent-filter>
+46-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:17:13-20:29
+47                <action android:name="android.intent.action.MAIN" />
+47-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:18:17-69
+47-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:18:25-66
+48
+49                <category android:name="android.intent.category.LAUNCHER" />
+49-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:19:17-77
+49-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:19:27-74
+50            </intent-filter>
+51        </activity>
+52
+53        <!-- FileProvider for sharing generated quote images via ShareViewModel -->
+54        <provider
+55            android:name="androidx.core.content.FileProvider"
+55-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:25:13-62
+56            android:authorities="com.umrahcalc.pro.fileprovider"
+56-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:26:13-64
+57            android:exported="false"
+57-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:27:13-37
+58            android:grantUriPermissions="true" >
+58-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:28:13-47
+59            <meta-data
+59-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:29:13-31:54
+60                android:name="android.support.FILE_PROVIDER_PATHS"
+60-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:30:17-67
+61                android:resource="@xml/file_paths" />
+61-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:31:17-51
+62        </provider>
+63        <provider
+63-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:29:9-37:20
+64            android:name="androidx.startup.InitializationProvider"
+64-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:30:13-67
+65            android:authorities="com.umrahcalc.pro.androidx-startup"
+65-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:31:13-68
+66            android:exported="false" >
+66-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:32:13-37
+67            <meta-data
+67-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:34:13-36:52
+68                android:name="androidx.work.WorkManagerInitializer"
+68-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:35:17-68
+69                android:value="androidx.startup" />
+69-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:36:17-49
+70            <meta-data
+70-->[io.github.jan-tennert.supabase:storage-kt-android-debug:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\96dad1ca68d86513e4f23e5c58e0d47e\transformed\storage-kt-debug\AndroidManifest.xml:14:13-16:52
+71                android:name="io.github.jan.supabase.storage.SupabaseInitializer"
+71-->[io.github.jan-tennert.supabase:storage-kt-android-debug:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\96dad1ca68d86513e4f23e5c58e0d47e\transformed\storage-kt-debug\AndroidManifest.xml:15:17-82
+72                android:value="androidx.startup" />
+72-->[io.github.jan-tennert.supabase:storage-kt-android-debug:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\96dad1ca68d86513e4f23e5c58e0d47e\transformed\storage-kt-debug\AndroidManifest.xml:16:17-49
+73            <meta-data
+73-->[io.github.jan-tennert.supabase:gotrue-kt-android-debug:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2f71f5adf68a92fccfcded262c2c1ce0\transformed\gotrue-kt-debug\AndroidManifest.xml:14:13-16:52
+74                android:name="io.github.jan.supabase.gotrue.SupabaseInitializer"
+74-->[io.github.jan-tennert.supabase:gotrue-kt-android-debug:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2f71f5adf68a92fccfcded262c2c1ce0\transformed\gotrue-kt-debug\AndroidManifest.xml:15:17-81
+75                android:value="androidx.startup" />
+75-->[io.github.jan-tennert.supabase:gotrue-kt-android-debug:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2f71f5adf68a92fccfcded262c2c1ce0\transformed\gotrue-kt-debug\AndroidManifest.xml:16:17-49
+76            <meta-data
+76-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\9637f6b2614b0b60379590ae874c4bd0\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+77                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+77-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\9637f6b2614b0b60379590ae874c4bd0\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+78                android:value="androidx.startup" />
+78-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\9637f6b2614b0b60379590ae874c4bd0\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+79            <meta-data
+79-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3892c28706673d313f3e2c69513382ef\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+80                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+80-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3892c28706673d313f3e2c69513382ef\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+81                android:value="androidx.startup" />
+81-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3892c28706673d313f3e2c69513382ef\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+82            <meta-data
+82-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+83                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+83-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+84                android:value="androidx.startup" />
+84-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+85            <meta-data
+85-->[com.russhwolf:multiplatform-settings-no-arg-android-debug:1.1.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\c9f4e3385c59f07e41ba2ab4550e4188\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:29:13-31:52
+86                android:name="com.russhwolf.settings.SettingsInitializer"
+86-->[com.russhwolf:multiplatform-settings-no-arg-android-debug:1.1.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\c9f4e3385c59f07e41ba2ab4550e4188\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:30:17-74
+87                android:value="androidx.startup" />
+87-->[com.russhwolf:multiplatform-settings-no-arg-android-debug:1.1.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\c9f4e3385c59f07e41ba2ab4550e4188\transformed\multiplatform-settings-no-arg-debug\AndroidManifest.xml:31:17-49
+88        </provider>
+89
+90        <service
+90-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:39:9-45:35
+91            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+91-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:40:13-88
+92            android:directBootAware="false"
+92-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:41:13-44
+93            android:enabled="@bool/enable_system_alarm_service_default"
+93-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:42:13-72
+94            android:exported="false" />
+94-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:43:13-37
+95        <service
+95-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:46:9-52:35
+96            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+96-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:47:13-84
+97            android:directBootAware="false"
+97-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:48:13-44
+98            android:enabled="@bool/enable_system_job_service_default"
+98-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:49:13-70
+99            android:exported="true"
+99-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:50:13-36
+100            android:permission="android.permission.BIND_JOB_SERVICE" />
+100-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:51:13-69
+101        <service
+101-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:53:9-59:35
+102            android:name="androidx.work.impl.foreground.SystemForegroundService"
+102-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:54:13-81
+103            android:directBootAware="false"
+103-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:55:13-44
+104            android:enabled="@bool/enable_system_foreground_service_default"
+104-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:56:13-77
+105            android:exported="false" />
+105-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:57:13-37
+106
+107        <receiver
+107-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:61:9-66:35
+108            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+108-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:62:13-88
+109            android:directBootAware="false"
+109-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:63:13-44
+110            android:enabled="true"
+110-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:64:13-35
+111            android:exported="false" />
+111-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:65:13-37
+112        <receiver
+112-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:67:9-77:20
+113            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+113-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:68:13-106
+114            android:directBootAware="false"
+114-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:69:13-44
+115            android:enabled="false"
+115-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:70:13-36
+116            android:exported="false" >
+116-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:71:13-37
+117            <intent-filter>
+117-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:73:13-76:29
+118                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+118-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:17-87
+118-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:25-84
+119                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+119-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:17-90
+119-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:25-87
+120            </intent-filter>
+121        </receiver>
+122        <receiver
+122-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:78:9-88:20
+123            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+123-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:79:13-104
+124            android:directBootAware="false"
+124-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:80:13-44
+125            android:enabled="false"
+125-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:81:13-36
+126            android:exported="false" >
+126-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:82:13-37
+127            <intent-filter>
+127-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:84:13-87:29
+128                <action android:name="android.intent.action.BATTERY_OKAY" />
+128-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:17-77
+128-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:25-74
+129                <action android:name="android.intent.action.BATTERY_LOW" />
+129-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:17-76
+129-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:25-73
+130            </intent-filter>
+131        </receiver>
+132        <receiver
+132-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:89:9-99:20
+133            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+133-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:90:13-104
+134            android:directBootAware="false"
+134-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:91:13-44
+135            android:enabled="false"
+135-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:92:13-36
+136            android:exported="false" >
+136-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:93:13-37
+137            <intent-filter>
+137-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:95:13-98:29
+138                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+138-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:17-83
+138-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:25-80
+139                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+139-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:17-82
+139-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:25-79
+140            </intent-filter>
+141        </receiver>
+142        <receiver
+142-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:100:9-109:20
+143            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+143-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:101:13-103
+144            android:directBootAware="false"
+144-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:102:13-44
+145            android:enabled="false"
+145-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:103:13-36
+146            android:exported="false" >
+146-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:104:13-37
+147            <intent-filter>
+147-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:106:13-108:29
+148                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+148-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:17-79
+148-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:25-76
+149            </intent-filter>
+150        </receiver>
+151        <receiver
+151-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:110:9-121:20
+152            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+152-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:111:13-88
+153            android:directBootAware="false"
+153-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:112:13-44
+154            android:enabled="false"
+154-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:113:13-36
+155            android:exported="false" >
+155-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:114:13-37
+156            <intent-filter>
+156-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:116:13-120:29
+157                <action android:name="android.intent.action.BOOT_COMPLETED" />
+157-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:17-79
+157-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:25-76
+158                <action android:name="android.intent.action.TIME_SET" />
+158-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:17-73
+158-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:25-70
+159                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+159-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:17-81
+159-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:25-78
+160            </intent-filter>
+161        </receiver>
+162        <receiver
+162-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:122:9-131:20
+163            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+163-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:123:13-99
+164            android:directBootAware="false"
+164-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:124:13-44
+165            android:enabled="@bool/enable_system_alarm_service_default"
+165-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:125:13-72
+166            android:exported="false" >
+166-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:126:13-37
+167            <intent-filter>
+167-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:128:13-130:29
+168                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+168-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:17-98
+168-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:25-95
+169            </intent-filter>
+170        </receiver>
+171        <receiver
+171-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:132:9-142:20
+172            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+172-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:133:13-78
+173            android:directBootAware="false"
+173-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:134:13-44
+174            android:enabled="true"
+174-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:135:13-35
+175            android:exported="true"
+175-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:136:13-36
+176            android:permission="android.permission.DUMP" >
+176-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:137:13-57
+177            <intent-filter>
+177-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:139:13-141:29
+178                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+178-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:17-88
+178-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:25-85
+179            </intent-filter>
+180        </receiver>
+181
+182        <activity
+182-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:8:9-11:69
+183            android:name="com.stripe.android.paymentsheet.PaymentSheetActivity"
+183-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:9:13-80
+184            android:exported="false"
+184-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:10:13-37
+185            android:theme="@style/StripePaymentSheetDefaultTheme" />
+185-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:11:13-66
+186        <activity
+186-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:12:9-15:69
+187            android:name="com.stripe.android.paymentsheet.PaymentOptionsActivity"
+187-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:13:13-82
+188            android:exported="false"
+188-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:14:13-37
+189            android:theme="@style/StripePaymentSheetDefaultTheme" />
+189-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:15:13-66
+190        <activity
+190-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:16:9-19:69
+191            android:name="com.stripe.android.customersheet.CustomerSheetActivity"
+191-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:17:13-82
+192            android:exported="false"
+192-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:18:13-37
+193            android:theme="@style/StripePaymentSheetDefaultTheme" />
+193-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:19:13-66
+194        <activity
+194-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:20:9-23:69
+195            android:name="com.stripe.android.paymentsheet.addresselement.AddressElementActivity"
+195-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:21:13-97
+196            android:exported="false"
+196-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:22:13-37
+197            android:theme="@style/StripePaymentSheetDefaultTheme" />
+197-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:23:13-66
+198        <activity
+198-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:24:9-27:69
+199            android:name="com.stripe.android.paymentsheet.paymentdatacollection.bacs.BacsMandateConfirmationActivity"
+199-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:25:13-118
+200            android:exported="false"
+200-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:26:13-37
+201            android:theme="@style/StripePaymentSheetDefaultTheme" />
+201-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:27:13-66
+202        <activity
+202-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:28:9-31:69
+203            android:name="com.stripe.android.paymentsheet.paymentdatacollection.polling.PollingActivity"
+203-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:29:13-105
+204            android:exported="false"
+204-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:30:13-37
+205            android:theme="@style/StripePaymentSheetDefaultTheme" />
+205-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:31:13-66
+206        <activity
+206-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:32:9-35:69
+207            android:name="com.stripe.android.paymentsheet.ui.SepaMandateActivity"
+207-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:33:13-82
+208            android:exported="false"
+208-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:34:13-37
+209            android:theme="@style/StripePaymentSheetDefaultTheme" />
+209-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:35:13-66
+210        <activity
+210-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:36:9-39:68
+211            android:name="com.stripe.android.paymentsheet.ExternalPaymentMethodProxyActivity"
+211-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:37:13-94
+212            android:exported="false"
+212-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:38:13-37
+213            android:theme="@style/StripePayLauncherDefaultTheme" />
+213-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:39:13-65
+214        <activity
+214-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:40:9-43:68
+215            android:name="com.stripe.android.paymentelement.confirmation.cpms.CustomPaymentMethodProxyActivity"
+215-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:41:13-112
+216            android:exported="false"
+216-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:42:13-37
+217            android:theme="@style/StripePayLauncherDefaultTheme" />
+217-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:43:13-65
+218        <activity
+218-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:44:9-46:69
+219            android:name="com.stripe.android.paymentsheet.paymentdatacollection.cvcrecollection.CvcRecollectionActivity"
+219-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:45:13-121
+220            android:theme="@style/StripePaymentSheetDefaultTheme" />
+220-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:46:13-66
+221        <activity
+221-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:47:9-49:69
+222            android:name="com.stripe.android.paymentelement.embedded.form.FormActivity"
+222-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:48:13-88
+223            android:theme="@style/StripePaymentSheetDefaultTheme" />
+223-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:49:13-66
+224        <activity
+224-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:50:9-52:69
+225            android:name="com.stripe.android.paymentelement.embedded.manage.ManageActivity"
+225-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:51:13-92
+226            android:theme="@style/StripePaymentSheetDefaultTheme" />
+226-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:52:13-66
+227        <activity
+227-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:53:9-58:69
+228            android:name="com.stripe.android.link.LinkActivity"
+228-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:54:13-64
+229            android:autoRemoveFromRecents="true"
+229-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:55:13-49
+230            android:exported="false"
+230-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:56:13-37
+231            android:label="@string/stripe_link"
+231-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:57:13-48
+232            android:theme="@style/StripePaymentSheetDefaultTheme" />
+232-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:58:13-66
+233        <activity
+233-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:59:9-64:61
+234            android:name="com.stripe.android.link.LinkForegroundActivity"
+234-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:60:13-74
+235            android:autoRemoveFromRecents="true"
+235-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:61:13-49
+236            android:configChanges="orientation|keyboard|keyboardHidden|screenLayout|screenSize|smallestScreenSize"
+236-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:62:13-115
+237            android:launchMode="singleTop"
+237-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:63:13-43
+238            android:theme="@style/StripeTransparentTheme" />
+238-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:64:13-58
+239        <activity
+239-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:65:9-82:20
+240            android:name="com.stripe.android.link.LinkRedirectHandlerActivity"
+240-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:66:13-79
+241            android:autoRemoveFromRecents="true"
+241-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:67:13-49
+242            android:exported="true"
+242-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:68:13-36
+243            android:launchMode="singleInstance"
+243-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:69:13-48
+244            android:theme="@style/StripeTransparentTheme" >
+244-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:70:13-58
+245            <intent-filter>
+245-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:71:13-81:29
+246                <action android:name="android.intent.action.VIEW" />
+246-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:72:17-69
+246-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:72:25-66
+247
+248                <category android:name="android.intent.category.DEFAULT" />
+248-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:74:17-76
+248-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:74:27-73
+249                <category android:name="android.intent.category.BROWSABLE" />
+249-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:75:17-78
+249-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:75:27-75
+250
+251                <data
+251-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:77:17-80:51
+252                    android:host="complete"
+252-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:78:21-44
+253                    android:path="/com.umrahcalc.pro"
+253-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:79:21-53
+254                    android:scheme="link-popup" />
+254-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:80:21-48
+255            </intent-filter>
+256        </activity>
+257        <activity
+257-->[com.stripe:payments-ui-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3d5b892ef77e7530c6014f3bf9192747\transformed\payments-ui-core-21.13.0\AndroidManifest.xml:8:9-11:69
+258            android:name="com.stripe.android.ui.core.cardscan.CardScanActivity"
+258-->[com.stripe:payments-ui-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3d5b892ef77e7530c6014f3bf9192747\transformed\payments-ui-core-21.13.0\AndroidManifest.xml:9:13-80
+259            android:exported="false"
+259-->[com.stripe:payments-ui-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3d5b892ef77e7530c6014f3bf9192747\transformed\payments-ui-core-21.13.0\AndroidManifest.xml:10:13-37
+260            android:theme="@style/StripePaymentSheetDefaultTheme" />
+260-->[com.stripe:payments-ui-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3d5b892ef77e7530c6014f3bf9192747\transformed\payments-ui-core-21.13.0\AndroidManifest.xml:11:13-66
+261        <activity
+261-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:15:9-18:57
+262            android:name="com.stripe.android.view.PaymentAuthWebViewActivity"
+262-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:16:13-78
+263            android:exported="false"
+263-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:17:13-37
+264            android:theme="@style/StripeDefaultTheme" />
+264-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:18:13-54
+265        <activity
+265-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:19:9-22:61
+266            android:name="com.stripe.android.view.PaymentRelayActivity"
+266-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:20:13-72
+267            android:exported="false"
+267-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:21:13-37
+268            android:theme="@style/StripeTransparentTheme" />
+268-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:22:13-58
+269        <!--
+270        Set android:launchMode="singleTop" so that the StripeBrowserLauncherActivity instance that
+271        launched the browser Activity will also handle the return URL deep link.
+272        -->
+273        <activity
+273-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:28:9-32:61
+274            android:name="com.stripe.android.payments.StripeBrowserLauncherActivity"
+274-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:29:13-85
+275            android:exported="false"
+275-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:30:13-37
+276            android:launchMode="singleTask"
+276-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:31:13-44
+277            android:theme="@style/StripeTransparentTheme" />
+277-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:32:13-58
+278        <activity
+278-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:33:9-50:20
+279            android:name="com.stripe.android.payments.StripeBrowserProxyReturnActivity"
+279-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:34:13-88
+280            android:exported="true"
+280-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:35:13-36
+281            android:launchMode="singleTask"
+281-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:36:13-44
+282            android:theme="@style/StripeTransparentTheme" >
+282-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:37:13-58
+283            <intent-filter>
+283-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:38:13-49:29
+284                <action android:name="android.intent.action.VIEW" />
+284-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:72:17-69
+284-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:72:25-66
+285
+286                <category android:name="android.intent.category.DEFAULT" />
+286-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:74:17-76
+286-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:74:27-73
+287                <category android:name="android.intent.category.BROWSABLE" />
+287-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:75:17-78
+287-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:75:27-75
+288
+289                <!-- Must match `DefaultReturnUrl#value`. -->
+290                <data
+290-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:77:17-80:51
+291                    android:host="payment_return_url"
+291-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:78:21-44
+292                    android:path="/com.umrahcalc.pro"
+292-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:79:21-53
+293                    android:scheme="stripesdk" />
+293-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:80:21-48
+294            </intent-filter>
+295        </activity>
+296        <activity
+296-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:51:9-54:57
+297            android:name="com.stripe.android.payments.core.authentication.threeds2.Stripe3ds2TransactionActivity"
+297-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:52:13-114
+298            android:exported="false"
+298-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:53:13-37
+299            android:theme="@style/StripeDefaultTheme" />
+299-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:54:13-54
+300        <activity
+300-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:55:9-58:66
+301            android:name="com.stripe.android.googlepaylauncher.GooglePayLauncherActivity"
+301-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:56:13-90
+302            android:exported="false"
+302-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:57:13-37
+303            android:theme="@style/StripeGooglePayDefaultTheme" />
+303-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:58:13-63
+304        <activity
+304-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:59:9-62:66
+305            android:name="com.stripe.android.googlepaylauncher.GooglePayPaymentMethodLauncherActivity"
+305-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:60:13-103
+306            android:exported="false"
+306-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:61:13-37
+307            android:theme="@style/StripeGooglePayDefaultTheme" />
+307-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:62:13-63
+308        <activity
+308-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:63:9-66:68
+309            android:name="com.stripe.android.payments.paymentlauncher.PaymentLauncherConfirmationActivity"
+309-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:64:13-107
+310            android:exported="false"
+310-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:65:13-37
+311            android:theme="@style/StripePayLauncherDefaultTheme" />
+311-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:66:13-65
+312        <activity
+312-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:67:9-70:61
+313            android:name="com.stripe.android.payments.bankaccount.ui.CollectBankAccountActivity"
+313-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:68:13-97
+314            android:exported="false"
+314-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:69:13-37
+315            android:theme="@style/StripeTransparentTheme" />
+315-->[com.stripe:payments-core:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\e0e6cf16f6aa8fcf5229a6bb77a42681\transformed\payments-core-21.13.0\AndroidManifest.xml:70:13-58
+316        <activity
+316-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:8:9-23:20
+317            android:name="com.stripe.android.financialconnections.lite.FinancialConnectionsSheetLiteRedirectActivity"
+317-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:9:13-118
+318            android:exported="true"
+318-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:10:13-36
+319            android:launchMode="singleTask" >
+319-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:11:13-44
+320            <intent-filter>
+320-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:12:13-22:29
+321                <action android:name="android.intent.action.VIEW" />
+321-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:72:17-69
+321-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:72:25-66
+322
+323                <category android:name="android.intent.category.DEFAULT" />
+323-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:74:17-76
+323-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:74:27-73
+324                <category android:name="android.intent.category.BROWSABLE" />
+324-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:75:17-78
+324-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:75:27-75
+325
+326                <data
+326-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:77:17-80:51
+327                    android:host="financial-connections-lite"
+327-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:78:21-44
+328                    android:pathPrefix="/com.umrahcalc.pro/auth_redirect"
+329                    android:scheme="stripe" />
+329-->[com.stripe:paymentsheet:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5d4f58d59417babd8ab696716696a7f4\transformed\paymentsheet-21.13.0\AndroidManifest.xml:80:21-48
+330            </intent-filter>
+331        </activity>
+332        <activity
+332-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:24:9-26:69
+333            android:name="com.stripe.android.financialconnections.lite.FinancialConnectionsSheetLiteActivity"
+333-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:25:13-110
+334            android:theme="@style/StripeBottomSheetActivityTheme" />
+334-->[com.stripe:financial-connections-lite:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\2945de6eacd10abc922c5ba7fd177acd\transformed\financial-connections-lite-21.13.0\AndroidManifest.xml:26:13-66
+335        <activity
+335-->[com.stripe:stripe-3ds2-android:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3e2646639b47ce69a652e0ef6fd0507e\transformed\stripe-3ds2-android-21.13.0\AndroidManifest.xml:8:9-12:54
+336            android:name="com.stripe.android.stripe3ds2.views.ChallengeActivity"
+336-->[com.stripe:stripe-3ds2-android:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3e2646639b47ce69a652e0ef6fd0507e\transformed\stripe-3ds2-android-21.13.0\AndroidManifest.xml:9:13-81
+337            android:configChanges="orientation|screenSize"
+337-->[com.stripe:stripe-3ds2-android:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3e2646639b47ce69a652e0ef6fd0507e\transformed\stripe-3ds2-android-21.13.0\AndroidManifest.xml:10:13-59
+338            android:exported="false"
+338-->[com.stripe:stripe-3ds2-android:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3e2646639b47ce69a652e0ef6fd0507e\transformed\stripe-3ds2-android-21.13.0\AndroidManifest.xml:11:13-37
+339            android:theme="@style/Stripe3DS2Theme" /> <!-- Needs to be explicitly declared on P+ -->
+339-->[com.stripe:stripe-3ds2-android:21.13.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3e2646639b47ce69a652e0ef6fd0507e\transformed\stripe-3ds2-android-21.13.0\AndroidManifest.xml:12:13-51
+340        <uses-library
+340-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:39:9-41:40
+341            android:name="org.apache.http.legacy"
+341-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:40:13-50
+342            android:required="false" />
+342-->[com.google.android.gms:play-services-maps:18.0.2] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0a0f97bcc0bdac28dcfc4a32558d9d76\transformed\play-services-maps-18.0.2\AndroidManifest.xml:41:13-37
+343
+344        <activity
+344-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6b6634fa04220618cfe52bbdc2926505\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+345            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+345-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6b6634fa04220618cfe52bbdc2926505\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+346            android:exported="false"
+346-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6b6634fa04220618cfe52bbdc2926505\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+347            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+347-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6b6634fa04220618cfe52bbdc2926505\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+348
+349        <service
+349-->[androidx.room:room-runtime:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\1801388dcb61fee74854da50878fe496\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+350            android:name="androidx.room.MultiInstanceInvalidationService"
+350-->[androidx.room:room-runtime:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\1801388dcb61fee74854da50878fe496\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+351            android:directBootAware="true"
+351-->[androidx.room:room-runtime:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\1801388dcb61fee74854da50878fe496\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+352            android:exported="false" />
+352-->[androidx.room:room-runtime:2.6.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\1801388dcb61fee74854da50878fe496\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+353
+354        <meta-data
+354-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3dededa18b0e47899e0040c590720379\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+355            android:name="com.google.android.gms.version"
+355-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3dededa18b0e47899e0040c590720379\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+356            android:value="@integer/google_play_services_version" />
+356-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\3dededa18b0e47899e0040c590720379\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+357
+358        <receiver
+358-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+359            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+359-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+360            android:directBootAware="false"
+360-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+361            android:enabled="true"
+361-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+362            android:exported="true"
+362-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+363            android:permission="android.permission.DUMP" >
+363-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+364            <intent-filter>
+364-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+365                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+365-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+365-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+366            </intent-filter>
+367            <intent-filter>
+367-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+368                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+368-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+368-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+369            </intent-filter>
+370            <intent-filter>
+370-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+371                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+371-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+371-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+372            </intent-filter>
+373            <intent-filter>
+373-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+374                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+374-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+374-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f317763853daa6789bd375ebf7a952d5\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+375            </intent-filter>
+376        </receiver>
+377
+378        <meta-data
+378-->[com.google.android.instantapps:instantapps:1.1.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0760a795f7189b7bc7babc71e719da01\transformed\instantapps-1.1.0\AndroidManifest.xml:10:9-12:33
+379            android:name="aia-compat-api-min-version"
+379-->[com.google.android.instantapps:instantapps:1.1.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0760a795f7189b7bc7babc71e719da01\transformed\instantapps-1.1.0\AndroidManifest.xml:11:13-54
+380            android:value="1" /> <!-- The activities will be merged into the manifest of the hosting app. -->
+380-->[com.google.android.instantapps:instantapps:1.1.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\0760a795f7189b7bc7babc71e719da01\transformed\instantapps-1.1.0\AndroidManifest.xml:12:13-30
+381        <activity
+381-->[com.google.android.play:core-common:2.0.4] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fc7c6ef4c84ce0647967e770b0859fc6\transformed\core-common-2.0.4\AndroidManifest.xml:14:9-18:65
+382            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+382-->[com.google.android.play:core-common:2.0.4] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fc7c6ef4c84ce0647967e770b0859fc6\transformed\core-common-2.0.4\AndroidManifest.xml:15:13-93
+383            android:exported="false"
+383-->[com.google.android.play:core-common:2.0.4] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fc7c6ef4c84ce0647967e770b0859fc6\transformed\core-common-2.0.4\AndroidManifest.xml:16:13-37
+384            android:stateNotNeeded="true"
+384-->[com.google.android.play:core-common:2.0.4] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fc7c6ef4c84ce0647967e770b0859fc6\transformed\core-common-2.0.4\AndroidManifest.xml:17:13-42
+385            android:theme="@style/Theme.PlayCore.Transparent" />
+385-->[com.google.android.play:core-common:2.0.4] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fc7c6ef4c84ce0647967e770b0859fc6\transformed\core-common-2.0.4\AndroidManifest.xml:18:13-62
+386    </application>
+387
+388</manifest>

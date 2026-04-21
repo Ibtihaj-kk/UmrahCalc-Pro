@@ -1,5 +1,16 @@
 *.zip
 *.apk
-/build
-/.gradle
-/local.properties
+
+# Build
+/build/
+/.gradle/
+/.idea/
+*.iml
+
+# Local env
+local.properties
+.env
+
+/app/build/
+/.gradle/
+/.idea/

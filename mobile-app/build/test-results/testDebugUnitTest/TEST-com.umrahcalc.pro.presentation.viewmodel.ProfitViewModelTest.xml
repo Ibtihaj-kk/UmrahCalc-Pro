@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-04-21T21:03:47.979Z" hostname="DESKTOP-2LRN3D0" time="0.263">
+  <properties/>
+  <testcase name="averageMarginPercentIsAverageOfAllMargins" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.169"/>
+  <testcase name="quoteWithoutMarginUsesZeroPercent" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.01"/>
+  <testcase name="changePeriodReloadsWithNewRange" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.024"/>
+  <testcase name="topCustomersSortedByProfitDescendingAndMaxFive" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.012"/>
+  <testcase name="totalProfitEqualsSellingMinusCostSum" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.013"/>
+  <testcase name="emptyDataShowsZeroValuesWithoutCrash" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.009"/>
+  <testcase name="loadProfitDataCalculatesTotalRevenueCorrectly" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.01"/>
+  <testcase name="monthlyProfitGroupsByMonthCorrectly" classname="com.umrahcalc.pro.presentation.viewmodel.ProfitViewModelTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

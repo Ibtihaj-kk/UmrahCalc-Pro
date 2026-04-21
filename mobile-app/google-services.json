@@ -1,0 +1,32 @@
+{
+  "project_info": {
+    "project_number": "123456789",
+    "project_id": "umrahcalc-pro",
+    "storage_bucket": "umrahcalc-pro.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123456789:android:abcdef1234567890",
+        "android_client_info": {
+          "package_name": "com.umrahcalc.pro"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyDummyKeyForDevelopmentOnly1234567890ABC"
+        }
+      ],
+      "services": {
+        "auth_service": {
+          "event_type": "auth_state",
+          "redir_url": "com.googleusercontent.apps.123456789:/oauth2redirect"
+        },
+        "firestore_service": {
+          "event_type": "firestore_update"
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

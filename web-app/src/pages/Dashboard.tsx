@@ -108,7 +108,7 @@ export default function Dashboard() {
       const monthDate = startOfMonth(subMonths(new Date(), 5 - index))
       const label = format(monthDate, 'MMM')
       const totalQuotes = quotes.filter((quote) => {
-        const quoteMonth = startOfMonth(parseISO(quote.timestamps.createdAt))
+        const quoteMonth = startOfMonth(parseISO(quote.createdAt))
         return quoteMonth.getTime() === monthDate.getTime()
       }).length
 
@@ -129,7 +129,7 @@ export default function Dashboard() {
   }, [quotesQuery.data])
 
   const revenue = useMemo(
-    () => (quotesQuery.data ?? []).reduce((sum, quote) => sum + quote.costs.totalRevenuePKR, 0),
+    () => (quotesQuery.data ?? []).reduce((sum, quote) => sum + quote.grandTotalPkr, 0),
     [quotesQuery.data]
   )
 

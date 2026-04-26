@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { format, parseISO } from 'date-fns'
 import { Search, X } from 'lucide-react'
@@ -26,6 +26,8 @@ function statusBadgeClass(status: QuoteStatus) {
 }
 
 function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => void }) {
+  const allHotels = [...quote.makkahHotels, ...quote.madinahHotels]
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6">
       <div className="max-h-full w-full max-w-4xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
@@ -33,7 +35,7 @@ function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => vo
           <div>
             <h3 className="text-xl font-semibold text-slate-900">{quote.customerName}</h3>
             <p className="mt-1 text-sm text-slate-500">
-              {quote.agentName} · {quote.pax} PAX · {format(parseISO(quote.timestamps.createdAt), 'dd MMM yyyy')}
+              {quote.agentName} · {quote.pax} PAX · {format(parseISO(quote.createdAt), 'dd MMM yyyy')}
             </p>
           </div>
           <button type="button" onClick={onClose} className="rounded-full p-2 text-slate-500 hover:bg-slate-100">
@@ -53,19 +55,19 @@ function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => vo
               </div>
               <div className="flex justify-between">
                 <span>Departure</span>
-                <span>{format(parseISO(quote.dates.departureDate), 'dd MMM yyyy')}</span>
+                <span>{format(parseISO(quote.departureDate), 'dd MMM yyyy')}</span>
               </div>
               <div className="flex justify-between">
                 <span>Return</span>
-                <span>{format(parseISO(quote.dates.returnDate), 'dd MMM yyyy')}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Nights</span>
-                <span>{quote.dates.nights}</span>
+                <span>{format(parseISO(quote.returnDate), 'dd MMM yyyy')}</span>
               </div>
               <div className="flex justify-between">
                 <span>SAR Rate</span>
                 <span>{quote.sarRate.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>PAX Count</span>
+                <span>{quote.pax}</span>
               </div>
             </div>
           </div>
@@ -75,27 +77,27 @@ function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => vo
             <div className="mt-4 space-y-3 text-sm text-slate-700">
               <div className="flex justify-between">
                 <span>Hotel Total</span>
-                <span>{quote.costs.hotelTotalSAR.toFixed(0)} SAR</span>
+                <span>{quote.hotelTotalSar.toFixed(0)} SAR</span>
               </div>
               <div className="flex justify-between">
                 <span>Transport Total</span>
-                <span>{quote.costs.transportTotalSAR.toFixed(0)} SAR</span>
+                <span>{quote.transportTotalSar.toFixed(0)} SAR</span>
               </div>
               <div className="flex justify-between">
                 <span>Visa Total</span>
-                <span>{quote.costs.visaTotalSAR.toFixed(0)} SAR</span>
+                <span>{quote.visaTotalSar.toFixed(0)} SAR</span>
               </div>
               <div className="flex justify-between">
                 <span>Ziyarat Total</span>
-                <span>{quote.costs.ziyaratTotalSAR.toFixed(0)} SAR</span>
+                <span>{quote.ziyaratTotalSar.toFixed(0)} SAR</span>
               </div>
               <div className="flex justify-between">
-                <span>Total Cost</span>
-                <span>{formatPkr(quote.costs.totalCostPKR)}</span>
+                <span>Base Cost</span>
+                <span>{formatPkr(quote.totalCostPkr)}</span>
               </div>
               <div className="flex justify-between text-base font-semibold text-slate-900">
-                <span>Total Revenue</span>
-                <span>{formatPkr(quote.costs.totalRevenuePKR)}</span>
+                <span>Client Price</span>
+                <span>{formatPkr(quote.grandTotalPkr)}</span>
               </div>
             </div>
           </div>
@@ -105,11 +107,11 @@ function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => vo
           <div className="rounded-2xl border border-slate-200 p-5">
             <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Hotels</h4>
             <div className="mt-4 space-y-3">
-              {quote.hotels.map((hotel) => (
-                <div key={`${quote.id}-${hotel.hotelId}`} className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700">
+              {allHotels.map((hotel, index) => (
+                <div key={`${quote.id}-hotel-${index}`} className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">{hotel.hotelName}</span>
-                    <span>{hotel.city}</span>
+                    <span className="text-xs uppercase text-slate-500 font-bold">{hotel.city}</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between">
                     <span>
@@ -119,20 +121,18 @@ function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => vo
                   </div>
                 </div>
               ))}
+              {!allHotels.length && <p className="text-sm text-slate-400 italic">No hotels selected</p>}
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 p-5">
             <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Transport</h4>
             <div className="mt-4 space-y-3">
-              {quote.transport.map((transport) => (
-                <div
-                  key={`${quote.id}-${transport.transportOptionId}`}
-                  className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700"
-                >
+              {quote.transports.map((transport, index) => (
+                <div key={`${quote.id}-transport-${index}`} className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">{transport.route}</span>
-                    <span>{transport.type}</span>
+                    <span className="text-xs uppercase text-slate-500 font-bold">{transport.type}</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between">
                     <span>Transfer charge</span>
@@ -140,6 +140,7 @@ function QuoteDetailsModal({ quote, onClose }: { quote: Quote; onClose: () => vo
                   </div>
                 </div>
               ))}
+              {!quote.transports.length && <p className="text-sm text-slate-400 italic">No transport selected</p>}
             </div>
           </div>
         </div>
@@ -156,6 +157,7 @@ export default function Quotes() {
   const [selectedQuote, setSelectedQuote] = useState<Quote | null>(null)
   const agencyId = user?.agencyId
   const searchValue = search.trim()
+
   const quotesQuery = useQuery({
     queryKey: ['quotes', agencyId, status, searchValue],
     enabled: Boolean(agencyId),
@@ -180,10 +182,27 @@ export default function Quotes() {
     },
   })
 
+  useEffect(() => {
+    const channel = supabase
+      .channel('quotes')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'quotes' },
+        () => {
+          void quotesQuery.refetch()
+        }
+      )
+      .subscribe()
+
+    return () => {
+      void supabase.removeChannel(channel)
+    }
+  }, [])
+
   const filteredQuotes = useMemo(
     () =>
       [...(quotesQuery.data ?? [])].sort(
-        (a, b) => parseISO(b.timestamps.createdAt).getTime() - parseISO(a.timestamps.createdAt).getTime()
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       ),
     [quotesQuery.data]
   )
@@ -255,14 +274,14 @@ export default function Quotes() {
                   <td className="px-6 py-4 text-sm font-medium text-slate-900">{quote.customerName}</td>
                   <td className="px-6 py-4 text-sm text-slate-600">{quote.agentName}</td>
                   <td className="px-6 py-4 text-sm text-slate-600">{quote.pax}</td>
-                  <td className="px-6 py-4 text-sm text-slate-600">{formatPkr(quote.costs.totalRevenuePKR)}</td>
+                  <td className="px-6 py-4 text-sm text-slate-600 font-semibold">{formatPkr(quote.grandTotalPkr)}</td>
                   <td className="px-6 py-4">
                     <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusBadgeClass(quote.status)}`}>
                       {quote.status}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-sm text-slate-600">
-                    {format(parseISO(quote.timestamps.createdAt), 'dd MMM yyyy')}
+                    {format(parseISO(quote.createdAt), 'dd MMM yyyy')}
                   </td>
                 </tr>
               ))}

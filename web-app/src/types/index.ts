@@ -1,8 +1,9 @@
-export type City = 'Makkah' | 'Madinah'
-export type TransportType = 'Private' | 'Shared'
+export type City = 'MAKKAH' | 'MADINAH'
+export type TransportType = 'PRIVATE' | 'SHARED'
 export type AgentRole = 'OWNER' | 'AGENT'
-export type QuoteStatus = 'DRAFT' | 'SENT' | 'ACCEPTED' | 'BOOKED'
+export type QuoteStatus = 'DRAFT' | 'SENT' | 'ACCEPTED' | 'BOOKED' | 'EXPIRED'
 export type SubscriptionTier = 'BASIC' | 'PRO' | 'ENTERPRISE'
+export type MarginType = 'PERCENTAGE' | 'FIXED'
 
 export interface Hotel {
   id: string
@@ -54,6 +55,9 @@ export interface Agency {
   primaryColor: string
   subscriptionTier: SubscriptionTier
   subscriptionExpiry: string
+  subscriptionStatus: 'active' | 'trial' | 'expired' | 'past_due'
+  stripeCustomerId?: string
+  sarToPkrRate?: number
 }
 
 export interface Agent {
@@ -66,13 +70,7 @@ export interface Agent {
   lastLogin: string | null
 }
 
-export interface QuoteDates {
-  departureDate: string
-  returnDate: string
-  nights: number
-}
-
-export interface QuoteHotelSelection {
+export interface QuoteHotelItem {
   hotelId: string
   hotelName: string
   city: City
@@ -82,28 +80,11 @@ export interface QuoteHotelSelection {
   totalSAR: number
 }
 
-export interface QuoteTransportSelection {
+export interface QuoteTransportItem {
   transportOptionId: string
   type: TransportType
   route: string
   costSAR: number
-}
-
-export interface QuoteCosts {
-  hotelTotalSAR: number
-  transportTotalSAR: number
-  visaTotalSAR: number
-  ziyaratTotalSAR: number
-  miscellaneousSAR: number
-  totalCostSAR: number
-  totalCostPKR: number
-  pricePerPersonPKR: number
-  totalRevenuePKR: number
-}
-
-export interface QuoteTimestamps {
-  createdAt: string
-  updatedAt: string
 }
 
 export interface Quote {
@@ -111,13 +92,43 @@ export interface Quote {
   agencyId: string
   agentId: string
   agentName: string
+  versionNumber: number
+  
+  // Customer
   customerName: string
+  customerEmail?: string
+  customerPhone?: string
+  customerNotes?: string
+  
+  // Travel
   pax: number
   sarRate: number
-  dates: QuoteDates
-  hotels: QuoteHotelSelection[]
-  transport: QuoteTransportSelection[]
-  costs: QuoteCosts
+  departureDate: string
+  returnDate: string
+  
+  // Items
+  makkahHotels: QuoteHotelItem[]
+  madinahHotels: QuoteHotelItem[]
+  transports: QuoteTransportItem[]
+  
+  // Calculations (Flat)
+  ticketPkr: number
+  visaSar: number
+  ziyaratSar: number
+  
+  hotelTotalSar: number
+  transportTotalSar: number
+  visaTotalSar: number
+  ziyaratTotalSar: number
+  totalCostSar: number
+  totalCostPkr: number
+  pricePerPersonPkr: number
+  agentMarginType: MarginType
+  agentMarginValue: number
+  grandTotalPkr: number
+  
   status: QuoteStatus
-  timestamps: QuoteTimestamps
+  createdAt: string
+  updatedAt: string
+  acceptedAt?: string
 }

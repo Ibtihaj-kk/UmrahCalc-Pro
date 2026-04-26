@@ -9,7 +9,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { mapTransportOption, supabase } from '../lib/supabase'
 
 const transportSchema = z.object({
-  type: z.enum(['Private', 'Shared']),
+  type: z.enum(['PRIVATE', 'SHARED']),
   route: z.string().min(3, 'Route is required'),
   cost: z.number().min(1, 'Cost must be greater than zero'),
 })
@@ -17,7 +17,7 @@ const transportSchema = z.object({
 type TransportFormValues = z.infer<typeof transportSchema>
 
 const initialValues: TransportFormValues = {
-  type: 'Private',
+  type: 'PRIVATE',
   route: '',
   cost: 0,
 }
@@ -83,8 +83,8 @@ function TransportModal({
               {...register('type')}
               className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-100"
             >
-              <option value="Private">Private</option>
-              <option value="Shared">Shared</option>
+              <option value="PRIVATE">Private</option>
+              <option value="SHARED">Shared</option>
             </select>
           </div>
 
@@ -294,10 +294,10 @@ export default function Transport() {
                     <span
                       className={[
                         'inline-flex rounded-full px-3 py-1 text-xs font-semibold',
-                        option.type === 'Private' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700',
+                        option.type === 'PRIVATE' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700',
                       ].join(' ')}
                     >
-                      {option.type}
+                      {option.type === 'PRIVATE' ? 'Private' : 'Shared'}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-sm text-slate-700">{option.route}</td>

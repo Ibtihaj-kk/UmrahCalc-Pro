@@ -10,7 +10,7 @@ import { mapHotel, supabase } from '../lib/supabase'
 
 const hotelSchema = z.object({
   name: z.string().min(2, 'Hotel name is required'),
-  city: z.enum(['Makkah', 'Madinah']),
+  city: z.enum(['MAKKAH', 'MADINAH']),
   baseRatePerNight: z.number().min(1, 'Base rate must be greater than zero'),
 })
 
@@ -18,7 +18,7 @@ type HotelFormValues = z.infer<typeof hotelSchema>
 
 const initialValues: HotelFormValues = {
   name: '',
-  city: 'Makkah',
+  city: 'MAKKAH',
   baseRatePerNight: 0,
 }
 
@@ -94,8 +94,8 @@ function HotelModal({
               {...register('city')}
               className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-100"
             >
-              <option value="Makkah">Makkah</option>
-              <option value="Madinah">Madinah</option>
+              <option value="MAKKAH">Makkah</option>
+              <option value="MADINAH">Madinah</option>
             </select>
           </div>
 

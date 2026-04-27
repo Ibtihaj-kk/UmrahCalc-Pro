@@ -42,4 +42,21 @@ interface QuoteRepository {
     suspend fun saveTemplate(template: Template): Result<Template>
 
     suspend fun deleteTemplate(templateId: String): Result<Unit>
+
+    // ── Cloud Sync Integration ─────────────────────────────────────────────────
+    /**
+     * Download quotes from cloud and merge with local database.
+     * Uses conflict resolution based on updated_at timestamps.
+     */
+    fun syncQuotesFromCloud(): Flow<List<Quote>>
+
+    /**
+     * Upload a single quote to cloud immediately (on-demand sync).
+     */
+    suspend fun syncQuoteToCloud(quote: Quote): Result<Unit>
+
+    /**
+     * Get the last time quotes were synced from cloud.
+     */
+    suspend fun getLastSyncAt(): Long?
 }

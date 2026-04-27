@@ -42,7 +42,7 @@ class LocalToCloudMigration(
             // Quotes
             val quotes = db.quotesDao().getAllQuotesOnce()
             if (quotes.isNotEmpty()) {
-                val dtos = quotes.map { it.toDTO().apply { userId = uid } }
+                val dtos = quotes.map { it.toDTO().apply { agentId = uid } }
                 supabase.postgrest.from("quotes").upsert(dtos)
             }
 
@@ -63,7 +63,7 @@ class LocalToCloudMigration(
     suspend fun migrateQuotes(quotes: List<Quote>): Result<Unit> {
         return try {
             val uid = requireUserId()
-            val dtos = quotes.map { it.toDTO().apply { userId = uid } }
+            val dtos = quotes.map { it.toDTO().apply { agentId = uid } }
             supabase.postgrest.from("quotes").upsert(dtos)
             Result.Success(Unit)
         } catch (e: Exception) {
@@ -74,7 +74,7 @@ class LocalToCloudMigration(
     suspend fun migrateCalendarEvents(events: List<CalendarEvent>): Result<Unit> {
         return try {
             val uid = requireUserId()
-            val dtos = events.map { it.toDTO().apply { userId = uid } }
+            val dtos = events.map { it.toDTO() }
             supabase.postgrest.from("calendar_events").upsert(dtos)
             Result.Success(Unit)
         } catch (e: Exception) {
@@ -85,7 +85,7 @@ class LocalToCloudMigration(
     suspend fun migrateTemplates(templates: List<Template>): Result<Unit> {
         return try {
             val uid = requireUserId()
-            val dtos = templates.map { it.toDTO().apply { userId = uid } }
+            val dtos = templates.map { it.toDTO() }
             supabase.postgrest.from("templates").upsert(dtos)
             Result.Success(Unit)
         } catch (e: Exception) {

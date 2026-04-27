@@ -91,11 +91,11 @@ com.umrahcalc.pro.app-accompanist-themeadapter-core-0.36.0-89 C:\Users\Ibtihaj\.
 com.umrahcalc.pro.app-navigation-common-2.8.5-90 C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\f827faa2c701962578a08a064b36a34e\transformed\navigation-common-2.8.5\res
 com.umrahcalc.pro.app-core-common-2.0.4-91 C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fc7c6ef4c84ce0647967e770b0859fc6\transformed\core-common-2.0.4\res
 com.umrahcalc.pro.app-browser-1.8.0-92 C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\fd877617be2c9fa80bbbd0794d4e2ee4\transformed\browser-1.8.0\res
-com.umrahcalc.pro.app-pngs-93 D:\UmrahCalc - Pro\app\build\generated\res\pngs\debug
-com.umrahcalc.pro.app-resValues-94 D:\UmrahCalc - Pro\app\build\generated\res\resValues\debug
-com.umrahcalc.pro.app-updated_navigation_xml-95 D:\UmrahCalc - Pro\app\build\generated\updated_navigation_xml\debug
-com.umrahcalc.pro.app-packageDebugResources-96 D:\UmrahCalc - Pro\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.umrahcalc.pro.app-packageDebugResources-97 D:\UmrahCalc - Pro\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.umrahcalc.pro.app-debug-98 D:\UmrahCalc - Pro\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.umrahcalc.pro.app-debug-99 D:\UmrahCalc - Pro\app\src\debug\res
-com.umrahcalc.pro.app-main-100 D:\UmrahCalc - Pro\app\src\main\res
+com.umrahcalc.pro.app-pngs-93 D:\UmrahCalc - Pro\mobile-app\build\generated\res\pngs\debug
+com.umrahcalc.pro.app-resValues-94 D:\UmrahCalc - Pro\mobile-app\build\generated\res\resValues\debug
+com.umrahcalc.pro.app-updated_navigation_xml-95 D:\UmrahCalc - Pro\mobile-app\build\generated\updated_navigation_xml\debug
+com.umrahcalc.pro.app-packageDebugResources-96 D:\UmrahCalc - Pro\mobile-app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.umrahcalc.pro.app-packageDebugResources-97 D:\UmrahCalc - Pro\mobile-app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.umrahcalc.pro.app-debug-98 D:\UmrahCalc - Pro\mobile-app\build\intermediates\merged_res\debug\mergeDebugResources
+com.umrahcalc.pro.app-debug-99 D:\UmrahCalc - Pro\mobile-app\src\debug\res
+com.umrahcalc.pro.app-main-100 D:\UmrahCalc - Pro\mobile-app\src\main\res

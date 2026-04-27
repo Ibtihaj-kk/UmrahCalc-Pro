@@ -46,9 +46,8 @@ class QuoteCalculator {
             .toMoney()
     }
 
-    fun calculatePerPersonPkr(totalPkr: BigDecimal, pax: Int): BigDecimal {
-        require(pax > 0) { "Pax must be greater than zero" }
-        return totalPkr.divide(pax.toBigDecimal(), MONEY_SCALE, ROUNDING_MODE)
+    fun calculatePerPersonPkr(totalPkr: BigDecimal, ticketPkr: BigDecimal, pax: Int): BigDecimal {
+        return CalculationUtils.calculatePerPerson(totalPkr, ticketPkr, pax)
     }
 
     fun applyMargin(
@@ -80,8 +79,10 @@ class QuoteCalculator {
         require(pax > 0) { "Pax must be greater than zero" }
         val normalizedTravelCost = totalTravelCostPkr.toMoney()
         val normalizedTicket = airTicketPkr.toMoney()
-        val perPersonTravelCost = calculatePerPersonPkr(normalizedTravelCost, pax)
-        val perPersonWithTicket = perPersonTravelCost.add(normalizedTicket).toMoney()
+        
+        // REQUIREMENT: perPerson = (totalPkr ÷ pax) + (ticketPkr ÷ pax)
+        val perPersonWithTicket = CalculationUtils.calculatePerPerson(normalizedTravelCost, normalizedTicket, pax)
+        
         val baseTotalWithTicket = perPersonWithTicket.multiply(pax.toBigDecimal()).toMoney()
         val totalWithMargin = applyMargin(
             baseAmountPkr = baseTotalWithTicket,
@@ -105,6 +106,7 @@ class QuoteCalculator {
         marginValue: BigDecimal
     ): CalculatedCosts {
         require(sarRate > BigDecimal.ZERO) { "SAR rate must be greater than zero" }
+        require(pax > 0) { "Pax must be greater than zero" }
         val normalizedQuote = quoteWithoutCosts.copy(
             pax = pax,
             sarRate = sarRate,
@@ -113,8 +115,10 @@ class QuoteCalculator {
         )
         val totalSar = calculateSubtotalSar(normalizedQuote).toMoney()
         val totalTravelCostPkr = totalSar.multiply(sarRate).toMoney()
-        val perPersonTravelCost = calculatePerPersonPkr(totalTravelCostPkr, pax)
-        val perPersonPkr = perPersonTravelCost.add(normalizedQuote.ticketPkr).toMoney()
+        
+        // REQUIREMENT: perPerson = (totalPkr ÷ pax) + (ticketPkr ÷ pax)
+        val perPersonPkr = CalculationUtils.calculatePerPerson(totalTravelCostPkr, normalizedQuote.ticketPkr, pax)
+        
         val totalBaseWithTicket = perPersonPkr.multiply(pax.toBigDecimal()).toMoney()
         val agentFinalPricePkr = applyMargin(totalBaseWithTicket, marginType, marginValue)
         return CalculatedCosts(

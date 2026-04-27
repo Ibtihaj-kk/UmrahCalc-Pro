@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Calculate
@@ -60,9 +62,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.umrahcalc.pro.data.model.MarginType
 import com.umrahcalc.pro.domain.ValidationError
+import com.umrahcalc.pro.presentation.components.AppButton
+import com.umrahcalc.pro.presentation.components.AppOutlinedButton
+import com.umrahcalc.pro.presentation.components.CollapsibleSection
+import com.umrahcalc.pro.presentation.components.CompactTextField
 import com.umrahcalc.pro.presentation.components.DateRangeField
 import com.umrahcalc.pro.presentation.components.HotelSection
-import com.umrahcalc.pro.presentation.components.CollapsibleSection
 import com.umrahcalc.pro.presentation.components.NumberField
 import com.umrahcalc.pro.presentation.components.ShareLoadingDialog
 import com.umrahcalc.pro.presentation.components.TransportSection
@@ -70,9 +75,6 @@ import com.umrahcalc.pro.presentation.components.ValidationErrorText
 import com.umrahcalc.pro.presentation.viewmodel.QuoteViewModel
 import com.umrahcalc.pro.presentation.viewmodel.ShareViewModel
 import com.umrahcalc.pro.presentation.viewmodel.TemplateViewModel
-import com.umrahcalc.pro.presentation.theme.BackgroundGray
-import com.umrahcalc.pro.presentation.theme.SurfaceWhite
-import com.umrahcalc.pro.presentation.theme.TextPrimary
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -86,6 +88,7 @@ fun QuoteEditorScreen(
     onNavigateBack: () -> Unit,
     onOpenDashboard: () -> Unit,
     onOpenQuotesList: () -> Unit,
+    onOpenSubscription: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -185,6 +188,30 @@ fun QuoteEditorScreen(
         ShareLoadingDialog(onDismiss = shareViewModel::cancelShare)
     }
 
+    val showPaywall by viewModel.showPaywall.collectAsStateWithLifecycle()
+    if (showPaywall) {
+        AlertDialog(
+            onDismissRequest = viewModel::dismissPaywall,
+            title = { Text("Premium Feature") },
+            text = { Text("Saving quotes is a premium feature. Please subscribe to continue building your packages.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.dismissPaywall()
+                        onOpenSubscription()
+                    }
+                ) {
+                    Text("Upgrade Now")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissPaywall) {
+                    Text("Not Now")
+                }
+            }
+        )
+    }
+
     if (showTemplateDialog && pendingTemplateQuote != null) {
         AlertDialog(
             onDismissRequest = templateViewModel::closeSaveDialog,
@@ -270,134 +297,46 @@ fun QuoteEditorScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(BackgroundGray)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(innerPadding)
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = "UmrahCalc Pro",
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                            Text(
-                                text = if (quoteId.isNullOrBlank()) "Build a fresh quotation with a cleaner premium layout." else "Refine this quotation and keep pricing updated instantly.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
-                            )
-                        }
-                        Card(
-                            shape = RoundedCornerShape(18.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
-                            )
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Calculate,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = if (quoteId.isNullOrBlank()) "New" else "Draft",
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                    }
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        HeaderShortcutButton(
-                            label = "Dashboard",
-                            icon = Icons.Default.Home,
-                            onClick = onOpenDashboard,
-                            modifier = Modifier.weight(1f)
-                        )
-                        HeaderShortcutButton(
-                            label = "Quotes",
-                            icon = Icons.AutoMirrored.Filled.List,
-                            onClick = onOpenQuotesList,
-                            modifier = Modifier.weight(1f)
-                        )
-                        HeaderShortcutButton(
-                            label = "Back",
-                            icon = Icons.AutoMirrored.Filled.ArrowBack,
-                            onClick = onNavigateBack,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-            }
 
             CollapsibleSection(
                 title = "Customer Details",
                 icon = Icons.Default.Person,
                 initiallyExpanded = true
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         NumberField(
                             label = "PAX",
                             value = currentQuote.pax.toString(),
                             onValueChange = viewModel::updatePax,
-                            allowDecimal = false
+                            allowDecimal = false,
+                            modifier = Modifier.weight(1f),
+                            backgroundColor = Color(0xFFFFF9C4)
                         )
-                        ValidationErrorText("pax", validationErrors)
-                    }
-                    Column(modifier = Modifier.weight(1.5f)) {
-                        OutlinedTextField(
+                        CompactTextField(
                             value = currentQuote.customer.name,
                             onValueChange = { viewModel.updateCustomerField("name", it) },
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = true,
-                            label = { Text("Customer Name") }
+                            label = "Customer Name",
+                            modifier = Modifier.weight(2f)
                         )
-                        ValidationErrorText("customer.name", validationErrors)
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
                         NumberField(
                             label = "SAR Rate",
                             value = currentQuote.sarRate.asInputText(),
-                            onValueChange = viewModel::updateSarRate
+                            onValueChange = viewModel::updateSarRate,
+                            modifier = Modifier.weight(1f)
                         )
-                        ValidationErrorText("sarRate", validationErrors)
                     }
+                    ValidationErrorText("customer.name", validationErrors)
                 }
             }
 
@@ -407,39 +346,51 @@ fun QuoteEditorScreen(
                 initiallyExpanded = true
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DateRangeField(
-                        startLabel = "Departure Date",
-                        endLabel = "Arrival Date",
-                        startDate = currentQuote.dates.departureDate,
-                        endDate = currentQuote.dates.arrivalDate,
-                        onRangeSelected = { departure, arrival ->
-                            viewModel.updateDates(
-                                departure = departure ?: currentQuote.dates.departureDate,
-                                arrival = arrival ?: currentQuote.dates.arrivalDate
-                            )
-                        }
-                    )
-                    OutlinedTextField(
-                        value = currentQuote.dates.totalDays.toString(),
-                        onValueChange = {},
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        readOnly = true,
-                        label = { Text("Total Days") }
-                    )
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        DateRangeField(
+                            startLabel = "Departure Date",
+                            endLabel = "Arrival Date",
+                            startDate = currentQuote.dates.departureDate,
+                            endDate = currentQuote.dates.arrivalDate,
+                            onRangeSelected = { departure, arrival ->
+                                viewModel.updateDates(
+                                    departure = departure ?: currentQuote.dates.departureDate,
+                                    arrival = arrival ?: currentQuote.dates.arrivalDate
+                                )
+                            },
+                            modifier = Modifier.weight(2.5f)
+                        )
+                        CompactTextField(
+                            value = currentQuote.dates.totalDays.toString(),
+                            onValueChange = {},
+                            label = "Total Days",
+                            modifier = Modifier.weight(0.7f),
+                            readOnly = true,
+                            enabled = false
+                        )
+                    }
+                    ValidationErrorText("dates", validationErrors)
                 }
-                ValidationErrorText("dates", validationErrors)
             }
 
             CollapsibleSection(
                 title = "Makkah Hotels (SAR)",
                 icon = Icons.Default.Hotel,
-                initiallyExpanded = true
+                initiallyExpanded = true,
+                actionContent = {
+                    IconButton(onClick = viewModel::addHotelMakkah, modifier = Modifier.size(24.dp)) {
+                        Icon(Icons.Default.Add, contentDescription = "Add Makkah Hotel", tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
             ) {
                 HotelSection(
                     title = "Makkah Hotels (SAR)",
                     hotels = currentQuote.hotelsMakkah,
                     validationErrors = validationErrors,
-                    onAddHotel = viewModel::addHotelMakkah,
                     onRemoveHotel = viewModel::removeHotelMakkah,
                     onHotelFieldChange = viewModel::updateHotelMakkah
                 )
@@ -448,13 +399,17 @@ fun QuoteEditorScreen(
             CollapsibleSection(
                 title = "Madinah Hotels (SAR)",
                 icon = Icons.Default.Hotel,
-                initiallyExpanded = true
+                initiallyExpanded = true,
+                actionContent = {
+                    IconButton(onClick = viewModel::addHotelMadinah, modifier = Modifier.size(24.dp)) {
+                        Icon(Icons.Default.Add, contentDescription = "Add Madinah Hotel", tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
             ) {
                 HotelSection(
                     title = "Madinah Hotels (SAR)",
                     hotels = currentQuote.hotelsMadinah,
                     validationErrors = validationErrors,
-                    onAddHotel = viewModel::addHotelMadinah,
                     onRemoveHotel = viewModel::removeHotelMadinah,
                     onHotelFieldChange = viewModel::updateHotelMadinah
                 )
@@ -463,12 +418,16 @@ fun QuoteEditorScreen(
             CollapsibleSection(
                 title = "Transport (SAR)",
                 icon = Icons.Default.DirectionsCar,
-                initiallyExpanded = true
+                initiallyExpanded = true,
+                actionContent = {
+                    IconButton(onClick = viewModel::addTransport, modifier = Modifier.size(24.dp)) {
+                        Icon(Icons.Default.Add, contentDescription = "Add Transport", tint = MaterialTheme.colorScheme.primary)
+                    }
+                }
             ) {
                 TransportSection(
                     transportItems = transportItems,
                     validationErrors = validationErrors,
-                    onAddTransport = viewModel::addTransport,
                     onTransportTypeChange = viewModel::updateTransportType,
                     onTransportCostChange = viewModel::updateTransportCost,
                     onTransportCostPerPaxChange = viewModel::updateTransportCostPerPax,
@@ -480,11 +439,11 @@ fun QuoteEditorScreen(
             CollapsibleSection(
                 title = "Additional Costs",
                 icon = Icons.Default.AttachMoney,
-                initiallyExpanded = false
+                initiallyExpanded = true
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     NumberField(
                         label = "Ticket (PKR)",
@@ -550,57 +509,50 @@ fun QuoteEditorScreen(
                 sarRate = currentQuote.sarRate,
                 totalTravelCostPkr = calculatedCosts?.totalPkr ?: BigDecimal.ZERO,
                 travelCostPerPerson = travelCostPerPerson(calculatedCosts?.totalPkr, currentQuote.pax),
-                airTicketPerPerson = airTicketPerPerson(currentQuote.ticketPkr),
+                airTicketPerPerson = airTicketPerPerson(currentQuote.ticketPkr, currentQuote.pax),
                 packagePerPerson = packagePerPerson(calculatedCosts?.agentFinalPricePkr, currentQuote.pax),
                 grandTotal = calculatedCosts?.agentFinalPricePkr ?: BigDecimal.ZERO
             )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
+                AppButton(
+                    text = "Save",
                     onClick = {
                         saveRequested = true
                         viewModel.saveQuote()
                     },
                     enabled = !isLoading,
-                    modifier = Modifier.weight(1f).height(56.dp),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text("Save", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                }
-                Button(
-                    onClick = { templateViewModel.openSaveDialog(currentQuote) },
-                    enabled = !isLoading,
-                    modifier = Modifier.weight(1f).height(56.dp),
-                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text("Save as Template", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                }
+                    modifier = Modifier.weight(1f)
+                )
+                AppButton(
+                    text = "Print",
+                    onClick = { shareViewModel.shareQuote(currentQuote, context) },
+                    enabled = !isLoading && !isShareGenerating,
+                    color = Color(0xFF374151), // Dark Gray
+                    textColor = Color.White,
+                    modifier = Modifier.weight(1f)
+                )
             }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                OutlinedButton(
+                AppOutlinedButton(
+                    text = "Clear",
                     onClick = { showClearDialog = true },
                     enabled = !isLoading,
                     modifier = Modifier.weight(1f)
-                ) {
-                    Text("Clear")
-                }
-                OutlinedButton(
-                    onClick = {
-                        shareViewModel.shareQuote(currentQuote, context)
-                    },
-                    enabled = !isLoading && !isShareGenerating,
+                )
+                AppOutlinedButton(
+                    text = "CSV",
+                    onClick = { },
+                    enabled = !isLoading,
                     modifier = Modifier.weight(1f)
-                ) {
-                    Text("Share")
-                }
+                )
             }
 
             if (validationErrors.isNotEmpty()) {
@@ -700,20 +652,20 @@ private fun SummarySection(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             SummaryRow("Makkah Hotel", "SAR", makkahTotal.asDisplayText())
             SummaryRow("Madinah Hotel", "SAR", madinahTotal.asDisplayText())
             SummaryRow("Transportation", "SAR", transportTotal.asDisplayText())
             SummaryRow("Visa", "SAR", visa.asDisplayText())
             SummaryRow("Ziyarat", "SAR", ziyarat.asDisplayText())
-            HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+            HorizontalDivider(color = Color.White.copy(alpha = 0.1f), modifier = Modifier.padding(vertical = 4.dp))
             SummaryRow("Total Travel Cost (SAR)", "SAR", (makkahTotal + madinahTotal + transportTotal + visa + ziyarat).asDisplayText(), isBold = true)
             SummaryRow("Travel Cost in PKR (@${sarRate.asDisplayText()})", "PKR", totalTravelCostPkr.asDisplayText(), highlight = Color(0xFF10B981))
             SummaryRow("Travel Cost Per Person", "PKR", travelCostPerPerson.asDisplayText(), highlight = Color(0xFF10B981))
             SummaryRow("+ Air Ticket (Per Person)", "PKR", airTicketPerPerson.asDisplayText(), highlight = Color(0xFF10B981))
-            HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+            HorizontalDivider(color = Color.White.copy(alpha = 0.1f), modifier = Modifier.padding(vertical = 4.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -723,7 +675,7 @@ private fun SummarySection(
                     text = "PACKAGE PER PERSON",
                     color = Color.White,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.ExtraBold
                 )
                 Text(
                     text = "PKR ${packagePerPerson.asDisplayText()}",
@@ -758,13 +710,13 @@ private fun SummaryRow(
             text = label,
             color = Color.White.copy(alpha = 0.9f),
             fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodySmall
         )
         Text(
             text = "$currency $value",
             color = highlight ?: Color.White.copy(alpha = 0.7f),
             fontWeight = if (isBold || highlight != null) FontWeight.Bold else FontWeight.Normal,
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodySmall
         )
     }
 }
@@ -802,8 +754,9 @@ private fun travelCostPerPerson(totalTravelCostPkr: BigDecimal?, pax: Int): BigD
     return totalTravelCostPkr.divide(pax.toBigDecimal(), 2, RoundingMode.HALF_UP)
 }
 
-private fun airTicketPerPerson(ticketPkr: BigDecimal): BigDecimal {
-    return ticketPkr.setScale(2, RoundingMode.HALF_UP)
+private fun airTicketPerPerson(ticketPkr: BigDecimal, pax: Int): BigDecimal {
+    if (pax <= 0) return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP)
+    return ticketPkr.divide(pax.toBigDecimal(), 2, RoundingMode.HALF_UP)
 }
 
 private fun packagePerPerson(totalQuote: BigDecimal?, pax: Int): BigDecimal {

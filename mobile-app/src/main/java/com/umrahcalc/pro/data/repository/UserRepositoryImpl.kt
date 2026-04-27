@@ -216,7 +216,8 @@ class UserRepositoryImpl(
                         expiresAt = row.subscriptionExpiresAt,
                         remainingDays = remainingDays,
                         usageCount = row.monthlyUsage,
-                        monthlyLimit = row.monthlyLimit
+                        monthlyLimit = row.monthlyLimit,
+                        subscriptionStatus = row.subscriptionStatus
                     )
                 )
             } else {
@@ -238,6 +239,23 @@ class UserRepositoryImpl(
                 }
         } catch (e: Exception) {
             Log.e(TAG, "Error updating last sync timestamp", e)
+        }
+    }
+
+    override suspend fun getLastSyncAt(): Long? {
+        return try {
+            val uid = supabase.auth.currentUserOrNull()?.id
+                ?: return null
+            val rows = supabase.postgrest.from("users")
+                .select(Columns.ALL) {
+                    filter { eq("id", uid) }
+                    limit(1)
+                }
+                .decodeList<UserRow>()
+            rows.firstOrNull()?.lastSyncAt
+        } catch (e: Exception) {
+            Log.e(TAG, "Error getting last sync timestamp", e)
+            null
         }
     }
 
@@ -276,7 +294,8 @@ class UserRepositoryImpl(
             monthlyLimit = row.monthlyLimit,
             cloudSyncEnabled = row.cloudSyncEnabled,
             lastSyncAt = row.lastSyncAt,
-            deviceId = row.deviceId
+            deviceId = row.deviceId,
+            subscriptionStatus = row.subscriptionStatus
         )
     }
 
@@ -308,6 +327,7 @@ class UserRepositoryImpl(
         @kotlinx.serialization.SerialName("monthly_limit") val monthlyLimit: Int = 10,
         @kotlinx.serialization.SerialName("cloud_sync_enabled") val cloudSyncEnabled: Boolean = false,
         @kotlinx.serialization.SerialName("last_sync_at") val lastSyncAt: Long? = null,
-        @kotlinx.serialization.SerialName("device_id") val deviceId: String? = null
+        @kotlinx.serialization.SerialName("device_id") val deviceId: String? = null,
+        @kotlinx.serialization.SerialName("subscription_status") val subscriptionStatus: String? = null
     )
 }

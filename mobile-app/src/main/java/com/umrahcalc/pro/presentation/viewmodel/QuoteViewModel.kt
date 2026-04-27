@@ -41,6 +41,7 @@ class QuoteViewModel(
     private val quoteValidator: QuoteValidator,
     private val quoteFactory: QuoteFactory,
     private val cloudSyncManager: CloudSyncManager,
+    private val userRepository: com.umrahcalc.pro.data.repository.UserRepository,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
@@ -66,6 +67,13 @@ class QuoteViewModel(
 
     private val _transportItems = MutableStateFlow(initialQuote.transports.map { it.toTransportItemUi(initialQuote.pax) })
     val transportItems: StateFlow<List<TransportItemUi>> = _transportItems.asStateFlow()
+
+    private val _showPaywall = MutableStateFlow(false)
+    val showPaywall: StateFlow<Boolean> = _showPaywall.asStateFlow()
+
+    fun dismissPaywall() {
+        _showPaywall.value = false
+    }
 
     fun loadQuote(quoteId: String) {
         viewModelScope.launch(ioDispatcher) {
@@ -346,6 +354,13 @@ class QuoteViewModel(
             _isLoading.value = true
             clearMessages()
             try {
+                val user = userRepository.getCurrentUser().first()
+                if (user != null && user.subscriptionStatus != "active" && user.subscriptionStatus != "trial") {
+                    _showPaywall.value = true
+                    _isLoading.value = false
+                    return@launch
+                }
+
                 val quoteToSave = buildNormalizedQuote(_currentQuote.value, _transportItems.value)
                 val errors = quoteValidator.validate(quoteToSave)
                 _validationErrors.value = errors

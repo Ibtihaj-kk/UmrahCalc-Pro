@@ -1,6 +1,7 @@
 package com.umrahcalc.pro.data.remote
 
 import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.functions.Functions
 import io.github.jan.supabase.gotrue.Auth
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.realtime.Realtime
@@ -21,5 +22,6 @@ object SupabaseClientProvider {
         install(Auth)
         install(Postgrest)
         install(Realtime)
+        install(Functions)
     }
 }

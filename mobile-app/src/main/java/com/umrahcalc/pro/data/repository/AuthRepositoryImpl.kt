@@ -9,6 +9,8 @@ import com.umrahcalc.pro.data.remote.SupabaseClientProvider
 import io.github.jan.supabase.gotrue.auth
 import io.github.jan.supabase.gotrue.providers.builtin.Email
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.exceptions.RestException
+import io.github.jan.supabase.exceptions.HttpRequestException
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -45,40 +47,43 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun signup(email: String, password: String, name: String?): Result<User?> {
+        Log.d(TAG, "--- SIGNUP DEBUG START ---")
+        Log.d(TAG, "Attempting signup. Email: '$email', Name: '$name'")
         return try {
-            supabase.auth.signUpWith(Email) {
+            val response = supabase.auth.signUpWith(Email) {
                 this.email = email
                 this.password = password
                 data = buildJsonObject {
                     put("display_name", name ?: email.substringBefore("@"))
                 }
             }
+            Log.d(TAG, "Supabase raw signup response: $response")
+            
             val supabaseUser = supabase.auth.currentUserOrNull()
-                ?: return Result.Error(Exception("Signup failed — no session returned"))
-
-            // Create user record in Supabase `users` table
-            val now = System.currentTimeMillis()
-            val userRecord = mapOf(
-                "id" to supabaseUser.id,
-                "email" to email,
-                "name" to (name ?: email.substringBefore("@")),
-                "created_at" to now,
-                "last_login_at" to now,
-                "subscription_tier" to SubscriptionTier.FREE.name,
-                "is_subscription_active" to false,
-                "monthly_usage" to 0,
-                "monthly_limit" to 10,
-                "cloud_sync_enabled" to false
-            )
-            try {
-                supabase.postgrest.from("users").upsert(userRecord)
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not create user profile in DB: ${e.message}")
+            Log.d(TAG, "Current user after signup: ${supabaseUser?.id ?: "null"}")
+            
+            if (supabaseUser == null) {
+                // Email confirmation is likely required and no session is returned.
+                // The DB trigger handles creating the agency/agent.
+                Log.d(TAG, "Signup returned no session. Email confirmation likely required.")
+                return Result.Error(Exception("Signup successful! Please check your email to verify your account."))
             }
 
+            Log.d(TAG, "Signup returned an active session.")
+            Log.d(TAG, "--- SIGNUP DEBUG END ---")
+            // User is auto-logged in (email confirmation disabled)
             Result.Success(supabaseUserToUser(supabaseUser))
+        } catch (e: RestException) {
+            Log.e(TAG, "Supabase RestException! Error: ${e.error}, Description: ${e.description}", e)
+            Log.e(TAG, "--- SIGNUP DEBUG END ---")
+            Result.Error(Exception("Supabase Error [${e.error}]: ${e.description ?: e.message}"))
+        } catch (e: HttpRequestException) {
+            Log.e(TAG, "Network Error during signup", e)
+            Log.e(TAG, "--- SIGNUP DEBUG END ---")
+            Result.Error(Exception("Network error. Please check your connection."))
         } catch (e: Exception) {
-            Log.e(TAG, "Signup failed", e)
+            Log.e(TAG, "Unknown Exception during signup: ${e.javaClass.simpleName} - ${e.message}", e)
+            Log.e(TAG, "--- SIGNUP DEBUG END ---")
             Result.Error(mapAuthError(e))
         }
     }
@@ -147,7 +152,7 @@ class AuthRepositoryImpl(
                 Exception("Password is too weak. Use at least 6 characters.")
             "invalid email" in msg ->
                 Exception("Invalid email format.")
-            else -> Exception("Authentication failed. Please try again.")
+            else -> Exception("Authentication failed. Reason: ${e.message} (${e.javaClass.simpleName})")
         }
     }
 }

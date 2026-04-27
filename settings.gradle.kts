@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "UmrahCalc Pro"
 include(":app")
+project(":app").projectDir = file("mobile-app")

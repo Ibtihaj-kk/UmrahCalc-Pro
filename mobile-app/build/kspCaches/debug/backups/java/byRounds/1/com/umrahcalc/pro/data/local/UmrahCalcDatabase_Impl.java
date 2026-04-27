@@ -73,9 +73,9 @@ public final class UmrahCalcDatabase_Impl extends UmrahCalcDatabase {
         db.execSQL("CREATE TABLE IF NOT EXISTS `audit_logs` (`id` TEXT NOT NULL, `quoteId` TEXT NOT NULL, `action` TEXT NOT NULL, `agentName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `details` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`quoteId`) REFERENCES `quotes`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_audit_logs_quoteId` ON `audit_logs` (`quoteId`)");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_audit_logs_timestamp` ON `audit_logs` (`timestamp`)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `users` (`id` TEXT NOT NULL, `email` TEXT NOT NULL, `name` TEXT, `phone` TEXT, `avatar_url` TEXT, `role` TEXT, `created_at` INTEGER NOT NULL, `last_login_at` INTEGER, `subscription_tier` TEXT NOT NULL, `is_subscription_active` INTEGER NOT NULL, `subscription_expires_at` INTEGER, `monthly_usage` INTEGER NOT NULL, `monthly_limit` INTEGER NOT NULL, `cloud_sync_enabled` INTEGER NOT NULL, `last_sync_at` INTEGER, `device_id` TEXT, PRIMARY KEY(`id`))");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `users` (`id` TEXT NOT NULL, `agency_id` TEXT, `email` TEXT NOT NULL, `name` TEXT, `phone` TEXT, `avatar_url` TEXT, `role` TEXT, `created_at` INTEGER NOT NULL, `last_login_at` INTEGER, `subscription_tier` TEXT NOT NULL, `is_subscription_active` INTEGER NOT NULL, `subscription_expires_at` INTEGER, `monthly_usage` INTEGER NOT NULL, `monthly_limit` INTEGER NOT NULL, `cloud_sync_enabled` INTEGER NOT NULL, `last_sync_at` INTEGER, `device_id` TEXT, PRIMARY KEY(`id`))");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '14f9024167851aa40b32621a56252066')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b8662e1002c59e023e5ae8becd11e909')");
       }
 
       @Override
@@ -249,8 +249,9 @@ public final class UmrahCalcDatabase_Impl extends UmrahCalcDatabase {
                   + " Expected:\n" + _infoAuditLogs + "\n"
                   + " Found:\n" + _existingAuditLogs);
         }
-        final HashMap<String, TableInfo.Column> _columnsUsers = new HashMap<String, TableInfo.Column>(16);
+        final HashMap<String, TableInfo.Column> _columnsUsers = new HashMap<String, TableInfo.Column>(17);
         _columnsUsers.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsUsers.put("agency_id", new TableInfo.Column("agency_id", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsUsers.put("email", new TableInfo.Column("email", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsUsers.put("name", new TableInfo.Column("name", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsUsers.put("phone", new TableInfo.Column("phone", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -277,7 +278,7 @@ public final class UmrahCalcDatabase_Impl extends UmrahCalcDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "14f9024167851aa40b32621a56252066", "01e6aa742414f41859ee433147349065");
+    }, "b8662e1002c59e023e5ae8becd11e909", "46b0d8d4c08120e526c4b5281ab99065");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;

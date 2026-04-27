@@ -38,7 +38,8 @@ object ViewModelProvider {
                         quoteValidator   = AppDatabaseProvider.getQuoteValidator(),
                         quoteFactory     = AppDatabaseProvider.getQuoteFactory(),
                         // FIX: was missing — QuoteViewModel constructor requires cloudSyncManager
-                        cloudSyncManager = AppModules.provideCloudSyncManager(appCtx)
+                        cloudSyncManager = AppModules.provideCloudSyncManager(appCtx),
+                        userRepository = AppModules.provideUserRepository(appCtx)
                     ) as T
 
                 modelClass.isAssignableFrom(QuotesListViewModel::class.java) ->

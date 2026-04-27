@@ -63,12 +63,8 @@ class SubscriptionViewModel(
                     return@launch
                 }
 
-                val sessionId = subscriptionRepository.createCheckoutSession(currentUser.data.id, tier)
-                if (sessionId != null) {
-                    openStripeCheckout(sessionId)
-                } else {
-                    throw Exception("Failed to create checkout session")
-                }
+                val url = subscriptionRepository.createCheckoutSession(currentUser.data.agencyId ?: currentUser.data.id)
+                openStripeCheckout(url)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isProcessingPayment = false,
@@ -78,11 +74,11 @@ class SubscriptionViewModel(
         }
     }
 
-    private fun openStripeCheckout(sessionId: String) {
+    private fun openStripeCheckout(url: String) {
         try {
             val intent = android.content.Intent(
                 android.content.Intent.ACTION_VIEW,
-                android.net.Uri.parse("https://checkout.stripe.com/pay/$sessionId")
+                android.net.Uri.parse(url)
             )
             intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             getApplication<Application>().applicationContext.startActivity(intent)

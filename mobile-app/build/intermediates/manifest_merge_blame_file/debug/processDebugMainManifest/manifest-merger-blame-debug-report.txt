@@ -10,11 +10,11 @@
 10
 11    <!-- Required for Supabase network calls and Stripe -->
 12    <uses-permission android:name="android.permission.INTERNET" />
-12-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:5:5-67
-12-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:5:22-64
+12-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:5:5-67
+12-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:5:22-64
 13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-13-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:6:5-79
-13-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:6:22-76
+13-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:6:5-79
+13-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:6:22-76
 14    <uses-permission android:name="android.permission.WAKE_LOCK" />
 14-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:5-68
 14-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:22-65
@@ -56,53 +56,53 @@
 33-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
 34
 35    <application
-35-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:8:5-34:19
+35-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:8:5-34:19
 36        android:allowBackup="true"
-36-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:9:9-35
+36-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:9:9-35
 37        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 37-->[androidx.core:core:1.13.1] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\5c76d7f5debac6a759067e19014da8df\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
 38        android:debuggable="true"
 39        android:extractNativeLibs="false"
 40        android:label="UmrahCalc Pro"
-40-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:10:9-38
+40-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:10:9-38
 41        android:supportsRtl="true"
-41-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:11:9-35
+41-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:11:9-35
 42        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" >
-42-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:12:9-77
+42-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:12:9-77
 43        <activity
-43-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:14:9-21:20
+43-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:14:9-21:20
 44            android:name="com.umrahcalc.pro.MainActivity"
-44-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:15:13-41
+44-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:15:13-41
 45            android:exported="true" >
-45-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:16:13-36
+45-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:16:13-36
 46            <intent-filter>
-46-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:17:13-20:29
+46-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:17:13-20:29
 47                <action android:name="android.intent.action.MAIN" />
-47-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:18:17-69
-47-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:18:25-66
+47-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:18:17-69
+47-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:18:25-66
 48
 49                <category android:name="android.intent.category.LAUNCHER" />
-49-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:19:17-77
-49-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:19:27-74
+49-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:19:17-77
+49-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:19:27-74
 50            </intent-filter>
 51        </activity>
 52
 53        <!-- FileProvider for sharing generated quote images via ShareViewModel -->
 54        <provider
 55            android:name="androidx.core.content.FileProvider"
-55-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:25:13-62
+55-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:25:13-62
 56            android:authorities="com.umrahcalc.pro.fileprovider"
-56-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:26:13-64
+56-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:26:13-64
 57            android:exported="false"
-57-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:27:13-37
+57-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:27:13-37
 58            android:grantUriPermissions="true" >
-58-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:28:13-47
+58-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:28:13-47
 59            <meta-data
-59-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:29:13-31:54
+59-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:29:13-31:54
 60                android:name="android.support.FILE_PROVIDER_PATHS"
-60-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:30:17-67
+60-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:30:17-67
 61                android:resource="@xml/file_paths" />
-61-->D:\UmrahCalc - Pro\app\src\main\AndroidManifest.xml:31:17-51
+61-->D:\UmrahCalc - Pro\mobile-app\src\main\AndroidManifest.xml:31:17-51
 62        </provider>
 63        <provider
 63-->[androidx.work:work-runtime:2.9.0] C:\Users\Ibtihaj\.gradle\caches\8.13\transforms\6a5516b37daa85437fc73f5b7de6a49c\transformed\work-runtime-2.9.0\AndroidManifest.xml:29:9-37:20

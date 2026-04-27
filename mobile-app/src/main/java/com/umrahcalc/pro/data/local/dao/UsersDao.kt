@@ -46,4 +46,10 @@ interface UsersDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrUpdate(user: UsersTable)
+
+    @Query("SELECT last_sync_at FROM users WHERE id = :userId LIMIT 1")
+    suspend fun getLastSyncAt(userId: String): Long?
+
+    @Query("UPDATE users SET last_sync_at = :lastSyncAt WHERE id = :userId")
+    suspend fun updateLastSyncAt(userId: String, lastSyncAt: Long)
 }

@@ -12,7 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.umrahcalc.pro.presentation.theme.PrimaryGreen
-import com.umrahcalc.pro.presentation.theme.TextSecondary
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun SummaryCard(
@@ -29,10 +29,10 @@ fun SummaryCard(
             modifier = Modifier.padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(title, fontSize = 12.sp, color = TextSecondary)
+            Text(title, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = PrimaryGreen)
             subtitle?.let {
-                Text(it, fontSize = 10.sp, color = TextSecondary)
+                Text(it, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

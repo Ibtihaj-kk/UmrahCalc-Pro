@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
  * Interface for bidirectional sync between local Room DB and Supabase Postgrest.
  */
 interface CloudSyncManager {
+    suspend fun syncQuotes()
     suspend fun syncQuotesToCloud(quotes: List<Quote>): Result<Unit>
     fun syncQuotesFromCloud(): Flow<List<Quote>>
     suspend fun syncQuoteSnapshots(snapshots: List<QuoteSnapshot>): Result<Unit>

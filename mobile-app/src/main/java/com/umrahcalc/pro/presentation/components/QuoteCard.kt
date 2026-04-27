@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -40,19 +41,19 @@ fun QuoteCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = androidx.compose.material3.CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
         elevation = androidx.compose.material3.CardDefaults.cardElevation(
-            defaultElevation = 2.dp
+            defaultElevation = 0.dp
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -74,7 +75,8 @@ fun QuoteCard(
             
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = androidx.compose.ui.Alignment.Bottom
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
@@ -88,7 +90,7 @@ fun QuoteCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = "Makkah: ${quote.hotelsMakkah.sumOf { it.nights }}N | Madinah: ${quote.hotelsMadinah.sumOf { it.nights }}N",
+                        text = "${quote.hotelsMakkah.sumOf { it.nights }}N Makkah | ${quote.hotelsMadinah.sumOf { it.nights }}N Madinah",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -110,7 +112,7 @@ fun QuoteCard(
                 OutlinedButton(
                     onClick = onEdit,
                     modifier = Modifier.weight(1f),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(50)
                 ) {
                     Text("Edit")
                 }
@@ -118,9 +120,9 @@ fun QuoteCard(
                     Button(
                         onClick = onAccept,
                         modifier = Modifier.weight(1f),
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(50),
                         colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF10B981) // Emerald Green
+                            containerColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
                         Text("Accept")
@@ -129,14 +131,14 @@ fun QuoteCard(
                 OutlinedButton(
                     onClick = onShare,
                     modifier = Modifier.weight(1f),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(50)
                 ) {
                     Text("Share")
                 }
                 OutlinedButton(
                     onClick = onDelete,
                     modifier = Modifier.weight(1f),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(50),
                     colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     )
@@ -152,16 +154,18 @@ fun QuoteCard(
 private fun StatusBadge(status: QuoteStatus) {
     AssistChip(
         onClick = {},
-        label = { Text(status.name) },
+        label = { Text(status.name, fontWeight = FontWeight.Bold) },
+        shape = RoundedCornerShape(16.dp),
         colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(
             containerColor = when (status) {
-                QuoteStatus.DRAFT -> Color(0xFFE0E0E0)
-                QuoteStatus.SENT -> Color(0xFFBBDEFB)
-                QuoteStatus.ACCEPTED -> Color(0xFFC8E6C9)
-                QuoteStatus.EXPIRED -> Color(0xFFFFCDD2)
-                QuoteStatus.BOOKED -> Color(0xFFE1BEE7)
+                QuoteStatus.DRAFT -> Color(0xFFE5E7EB)
+                QuoteStatus.SENT -> Color(0xFFDBEAFE)
+                QuoteStatus.ACCEPTED -> Color(0xFFD1FAE5)
+                QuoteStatus.EXPIRED -> Color(0xFFFEE2E2)
+                QuoteStatus.BOOKED -> Color(0xFFF3E8FF)
             }
-        )
+        ),
+        border = null
     )
 }
 
@@ -171,12 +175,15 @@ private fun ExpiryBadge(days: Int) {
         onClick = {},
         label = {
             Text(
-                if (days == 0) "Expires today" else "Expires in $days days"
+                if (days == 0) "Expires today" else "Expires in $days days",
+                fontWeight = FontWeight.Medium
             )
         },
+        shape = RoundedCornerShape(16.dp),
         colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(
-            containerColor = Color(0xFFFFF59D)
-        )
+            containerColor = Color(0xFFFEF3C7)
+        ),
+        border = null
     )
 }
 

@@ -13,6 +13,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class User(
     val id: String,
+    val agencyId: String? = null,
     val email: String,
     val name: String? = null,
     val phone: String? = null,
@@ -28,6 +29,7 @@ data class User(
     val cloudSyncEnabled: Boolean = false,
     val lastSyncAt: Long? = null,
     val deviceId: String? = null,
+    val subscriptionStatus: String? = null,
     val userMetadata: Map<String, String> = emptyMap()
 )
 

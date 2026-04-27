@@ -10,6 +10,9 @@ data class UsersTable(
     @ColumnInfo(name = "id")
     val id: String,
 
+    @ColumnInfo(name = "agency_id")
+    val agencyId: String? = null,
+
     @ColumnInfo(name = "email")
     val email: String,
 

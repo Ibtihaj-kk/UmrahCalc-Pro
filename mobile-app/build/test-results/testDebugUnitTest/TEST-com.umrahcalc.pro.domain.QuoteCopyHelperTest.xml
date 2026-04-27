@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.umrahcalc.pro.domain.QuoteCopyHelperTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-21T21:03:47.366Z" hostname="DESKTOP-2LRN3D0" time="0.067">
-  <properties/>
-  <testcase name="modifyingCopiedNestedHotelDoesNotAffectOriginal" classname="com.umrahcalc.pro.domain.QuoteCopyHelperTest" time="0.064"/>
-  <testcase name="deepCopyHasDifferentUuidFromOriginal" classname="com.umrahcalc.pro.domain.QuoteCopyHelperTest" time="0.003"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

@@ -4,9 +4,13 @@ import android.util.Log
 import com.umrahcalc.pro.data.model.SubscriptionStatus
 import com.umrahcalc.pro.data.model.SubscriptionTier
 import com.umrahcalc.pro.data.remote.SupabaseClientProvider
+import io.github.jan.supabase.functions.functions
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Columns
+import io.ktor.client.call.body
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonPrimitive
 
 private const val TAG = "SubscriptionRepository"
 
@@ -53,7 +57,8 @@ class SubscriptionRepository(
                 expiresAt = row.subscriptionExpiresAt,
                 remainingDays = remainingDays,
                 usageCount = row.monthlyUsage,
-                monthlyLimit = row.monthlyLimit
+                monthlyLimit = row.monthlyLimit,
+                subscriptionStatus = row.subscriptionStatus
             )
         } catch (e: Exception) {
             Log.e(TAG, "Error getting subscription status", e)
@@ -68,18 +73,10 @@ class SubscriptionRepository(
      * Backend endpoint: POST /api/subscriptions/checkout
      * Body: { userId, tier, returnUrl }
      */
-    suspend fun createCheckoutSession(userId: String, tier: SubscriptionTier): String? {
-        return try {
-            // Replace with actual HTTP POST to your React backend:
-            // e.g. using Ktor: client.post("https://your-react-backend.com/api/create-checkout") { ... }
-            kotlinx.coroutines.delay(1000)
-            
-            // Return placeholder URL to trigger the intent in ViewModel
-            "https://checkout.stripe.com/pay/cs_test_placeholder"
-        } catch (e: Exception) {
-            Log.e(TAG, "Error creating checkout session", e)
-            null
-        }
+    suspend fun createCheckoutSession(agencyId: String): String {
+        val response = supabase.functions("create-stripe-session", mapOf("agency_id" to agencyId))
+        val json = response.body<Map<String, String>>()
+        return json["url"] ?: ""
     }
 
     /**
@@ -119,6 +116,7 @@ class SubscriptionRepository(
         @kotlinx.serialization.SerialName("is_subscription_active") val isSubscriptionActive: Boolean = false,
         @kotlinx.serialization.SerialName("subscription_expires_at") val subscriptionExpiresAt: Long? = null,
         @kotlinx.serialization.SerialName("monthly_usage") val monthlyUsage: Int = 0,
-        @kotlinx.serialization.SerialName("monthly_limit") val monthlyLimit: Int = 10
+        @kotlinx.serialization.SerialName("monthly_limit") val monthlyLimit: Int = 10,
+        @kotlinx.serialization.SerialName("subscription_status") val subscriptionStatus: String? = null
     )
 }

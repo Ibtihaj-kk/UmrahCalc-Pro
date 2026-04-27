@@ -11,5 +11,6 @@ data class SubscriptionStatus(
     val expiresAt: Long?,
     val remainingDays: Int?,
     val usageCount: Int,
-    val monthlyLimit: Int
+    val monthlyLimit: Int,
+    val subscriptionStatus: String? = null
 )

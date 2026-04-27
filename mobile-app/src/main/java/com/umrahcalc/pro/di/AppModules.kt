@@ -78,7 +78,8 @@ object AppModules {
     fun provideCloudSyncManager(context: Context): CloudSyncManager =
         CloudSyncManagerImpl(
             context = context,
-            userRepository = provideUserRepository(context)
+            userRepository = provideUserRepository(context),
+            quotesDao = provideQuotesDao(context)
         )
 
     // ── Domain ────────────────────────────────────────────────────────────────
@@ -109,7 +110,8 @@ object AppModules {
                 quoteCalculator = provideQuoteCalculator(),
                 quoteValidator = provideQuoteValidator(),
                 quoteFactory = provideQuoteFactory(),
-                cloudSyncManager = provideCloudSyncManager(context)  // FIX: was missing in ViewModelProvider
+                cloudSyncManager = provideCloudSyncManager(context),
+                userRepository = provideUserRepository(context)
             )
         }
 

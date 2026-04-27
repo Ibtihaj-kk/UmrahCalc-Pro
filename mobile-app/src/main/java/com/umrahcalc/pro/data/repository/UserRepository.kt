@@ -50,4 +50,7 @@ interface UserRepository {
 
     /** Persist the last cloud-sync timestamp. */
     suspend fun updateLastSyncAt(timestamp: Long)
+
+    /** Get the last cloud-sync timestamp. */
+    suspend fun getLastSyncAt(): Long?
 }

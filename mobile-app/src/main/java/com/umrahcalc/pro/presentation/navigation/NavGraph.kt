@@ -3,6 +3,8 @@ package com.umrahcalc.pro.presentation.navigation
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.Scaffold
@@ -170,10 +172,24 @@ fun UmrahCalcNavGraph(
 
             composable(route = AppRoutes.Dashboard) {
                 val dashboardViewModel: DashboardViewModel = viewModel(factory = factory)
+                val userViewModel: UserViewModel = viewModel(factory = factory)
+                val isAuthenticated by userViewModel.isAuthenticated.collectAsState()
+
+                LaunchedEffect(isAuthenticated) {
+                    if (!isAuthenticated) {
+                        navController.navigate(AppRoutes.Login) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                }
+
                 DashboardScreen(
                     viewModel = dashboardViewModel,
                     onSubscriptionClick = {
                         navController.navigate(AppRoutes.Subscription)
+                    },
+                    onLogoutClick = {
+                        userViewModel.logout()
                     }
                 )
             }
@@ -254,6 +270,9 @@ fun UmrahCalcNavGraph(
                             launchSingleTop = true
                             restoreState = true
                         }
+                    },
+                    onOpenSubscription = {
+                        navController.navigate(AppRoutes.Subscription)
                     }
                 )
             }

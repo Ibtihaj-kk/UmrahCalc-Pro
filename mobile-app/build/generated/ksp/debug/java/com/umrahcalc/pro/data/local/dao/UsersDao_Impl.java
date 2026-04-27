@@ -45,67 +45,74 @@ public final class UsersDao_Impl implements UsersDao {
 
   private final SharedSQLiteStatement __preparedStmtOfUpdateProfile;
 
+  private final SharedSQLiteStatement __preparedStmtOfUpdateLastSyncAt;
+
   public UsersDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfUsersTable = new EntityInsertionAdapter<UsersTable>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `users` (`id`,`email`,`name`,`phone`,`avatar_url`,`role`,`created_at`,`last_login_at`,`subscription_tier`,`is_subscription_active`,`subscription_expires_at`,`monthly_usage`,`monthly_limit`,`cloud_sync_enabled`,`last_sync_at`,`device_id`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `users` (`id`,`agency_id`,`email`,`name`,`phone`,`avatar_url`,`role`,`created_at`,`last_login_at`,`subscription_tier`,`is_subscription_active`,`subscription_expires_at`,`monthly_usage`,`monthly_limit`,`cloud_sync_enabled`,`last_sync_at`,`device_id`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final UsersTable entity) {
         statement.bindString(1, entity.getId());
-        statement.bindString(2, entity.getEmail());
-        if (entity.getName() == null) {
-          statement.bindNull(3);
+        if (entity.getAgencyId() == null) {
+          statement.bindNull(2);
         } else {
-          statement.bindString(3, entity.getName());
+          statement.bindString(2, entity.getAgencyId());
         }
-        if (entity.getPhone() == null) {
+        statement.bindString(3, entity.getEmail());
+        if (entity.getName() == null) {
           statement.bindNull(4);
         } else {
-          statement.bindString(4, entity.getPhone());
+          statement.bindString(4, entity.getName());
         }
-        if (entity.getAvatarUrl() == null) {
+        if (entity.getPhone() == null) {
           statement.bindNull(5);
         } else {
-          statement.bindString(5, entity.getAvatarUrl());
+          statement.bindString(5, entity.getPhone());
         }
-        if (entity.getRole() == null) {
+        if (entity.getAvatarUrl() == null) {
           statement.bindNull(6);
         } else {
-          statement.bindString(6, entity.getRole());
+          statement.bindString(6, entity.getAvatarUrl());
         }
-        statement.bindLong(7, entity.getCreatedAt());
+        if (entity.getRole() == null) {
+          statement.bindNull(7);
+        } else {
+          statement.bindString(7, entity.getRole());
+        }
+        statement.bindLong(8, entity.getCreatedAt());
         if (entity.getLastLoginAt() == null) {
-          statement.bindNull(8);
+          statement.bindNull(9);
         } else {
-          statement.bindLong(8, entity.getLastLoginAt());
+          statement.bindLong(9, entity.getLastLoginAt());
         }
-        statement.bindString(9, entity.getSubscriptionTier());
+        statement.bindString(10, entity.getSubscriptionTier());
         final int _tmp = entity.isSubscriptionActive() ? 1 : 0;
-        statement.bindLong(10, _tmp);
+        statement.bindLong(11, _tmp);
         if (entity.getSubscriptionExpiresAt() == null) {
-          statement.bindNull(11);
+          statement.bindNull(12);
         } else {
-          statement.bindLong(11, entity.getSubscriptionExpiresAt());
+          statement.bindLong(12, entity.getSubscriptionExpiresAt());
         }
-        statement.bindLong(12, entity.getMonthlyUsage());
-        statement.bindLong(13, entity.getMonthlyLimit());
+        statement.bindLong(13, entity.getMonthlyUsage());
+        statement.bindLong(14, entity.getMonthlyLimit());
         final int _tmp_1 = entity.getCloudSyncEnabled() ? 1 : 0;
-        statement.bindLong(14, _tmp_1);
+        statement.bindLong(15, _tmp_1);
         if (entity.getLastSyncAt() == null) {
-          statement.bindNull(15);
-        } else {
-          statement.bindLong(15, entity.getLastSyncAt());
-        }
-        if (entity.getDeviceId() == null) {
           statement.bindNull(16);
         } else {
-          statement.bindString(16, entity.getDeviceId());
+          statement.bindLong(16, entity.getLastSyncAt());
+        }
+        if (entity.getDeviceId() == null) {
+          statement.bindNull(17);
+        } else {
+          statement.bindString(17, entity.getDeviceId());
         }
       }
     };
@@ -126,63 +133,68 @@ public final class UsersDao_Impl implements UsersDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `users` SET `id` = ?,`email` = ?,`name` = ?,`phone` = ?,`avatar_url` = ?,`role` = ?,`created_at` = ?,`last_login_at` = ?,`subscription_tier` = ?,`is_subscription_active` = ?,`subscription_expires_at` = ?,`monthly_usage` = ?,`monthly_limit` = ?,`cloud_sync_enabled` = ?,`last_sync_at` = ?,`device_id` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `users` SET `id` = ?,`agency_id` = ?,`email` = ?,`name` = ?,`phone` = ?,`avatar_url` = ?,`role` = ?,`created_at` = ?,`last_login_at` = ?,`subscription_tier` = ?,`is_subscription_active` = ?,`subscription_expires_at` = ?,`monthly_usage` = ?,`monthly_limit` = ?,`cloud_sync_enabled` = ?,`last_sync_at` = ?,`device_id` = ? WHERE `id` = ?";
       }
 
       @Override
       protected void bind(@NonNull final SupportSQLiteStatement statement,
           @NonNull final UsersTable entity) {
         statement.bindString(1, entity.getId());
-        statement.bindString(2, entity.getEmail());
-        if (entity.getName() == null) {
-          statement.bindNull(3);
+        if (entity.getAgencyId() == null) {
+          statement.bindNull(2);
         } else {
-          statement.bindString(3, entity.getName());
+          statement.bindString(2, entity.getAgencyId());
         }
-        if (entity.getPhone() == null) {
+        statement.bindString(3, entity.getEmail());
+        if (entity.getName() == null) {
           statement.bindNull(4);
         } else {
-          statement.bindString(4, entity.getPhone());
+          statement.bindString(4, entity.getName());
         }
-        if (entity.getAvatarUrl() == null) {
+        if (entity.getPhone() == null) {
           statement.bindNull(5);
         } else {
-          statement.bindString(5, entity.getAvatarUrl());
+          statement.bindString(5, entity.getPhone());
         }
-        if (entity.getRole() == null) {
+        if (entity.getAvatarUrl() == null) {
           statement.bindNull(6);
         } else {
-          statement.bindString(6, entity.getRole());
+          statement.bindString(6, entity.getAvatarUrl());
         }
-        statement.bindLong(7, entity.getCreatedAt());
+        if (entity.getRole() == null) {
+          statement.bindNull(7);
+        } else {
+          statement.bindString(7, entity.getRole());
+        }
+        statement.bindLong(8, entity.getCreatedAt());
         if (entity.getLastLoginAt() == null) {
-          statement.bindNull(8);
+          statement.bindNull(9);
         } else {
-          statement.bindLong(8, entity.getLastLoginAt());
+          statement.bindLong(9, entity.getLastLoginAt());
         }
-        statement.bindString(9, entity.getSubscriptionTier());
+        statement.bindString(10, entity.getSubscriptionTier());
         final int _tmp = entity.isSubscriptionActive() ? 1 : 0;
-        statement.bindLong(10, _tmp);
+        statement.bindLong(11, _tmp);
         if (entity.getSubscriptionExpiresAt() == null) {
-          statement.bindNull(11);
+          statement.bindNull(12);
         } else {
-          statement.bindLong(11, entity.getSubscriptionExpiresAt());
+          statement.bindLong(12, entity.getSubscriptionExpiresAt());
         }
-        statement.bindLong(12, entity.getMonthlyUsage());
-        statement.bindLong(13, entity.getMonthlyLimit());
+        statement.bindLong(13, entity.getMonthlyUsage());
+        statement.bindLong(14, entity.getMonthlyLimit());
         final int _tmp_1 = entity.getCloudSyncEnabled() ? 1 : 0;
-        statement.bindLong(14, _tmp_1);
+        statement.bindLong(15, _tmp_1);
         if (entity.getLastSyncAt() == null) {
-          statement.bindNull(15);
-        } else {
-          statement.bindLong(15, entity.getLastSyncAt());
-        }
-        if (entity.getDeviceId() == null) {
           statement.bindNull(16);
         } else {
-          statement.bindString(16, entity.getDeviceId());
+          statement.bindLong(16, entity.getLastSyncAt());
         }
-        statement.bindString(17, entity.getId());
+        if (entity.getDeviceId() == null) {
+          statement.bindNull(17);
+        } else {
+          statement.bindString(17, entity.getDeviceId());
+        }
+        statement.bindString(18, entity.getId());
       }
     };
     this.__preparedStmtOfClearAllUsers = new SharedSQLiteStatement(__db) {
@@ -198,6 +210,14 @@ public final class UsersDao_Impl implements UsersDao {
       @NonNull
       public String createQuery() {
         final String _query = "UPDATE users SET name = ?, phone = ?, avatar_url = ?, last_login_at = ? WHERE id = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfUpdateLastSyncAt = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "UPDATE users SET last_sync_at = ? WHERE id = ?";
         return _query;
       }
     };
@@ -347,6 +367,34 @@ public final class UsersDao_Impl implements UsersDao {
   }
 
   @Override
+  public Object updateLastSyncAt(final String userId, final long lastSyncAt,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfUpdateLastSyncAt.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, lastSyncAt);
+        _argIndex = 2;
+        _stmt.bindString(_argIndex, userId);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfUpdateLastSyncAt.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
   public Object getUserById(final String userId,
       final Continuation<? super UsersTable> $completion) {
     final String _sql = "SELECT * FROM users WHERE id = ? LIMIT 1";
@@ -361,6 +409,7 @@ public final class UsersDao_Impl implements UsersDao {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfAgencyId = CursorUtil.getColumnIndexOrThrow(_cursor, "agency_id");
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
@@ -380,6 +429,12 @@ public final class UsersDao_Impl implements UsersDao {
           if (_cursor.moveToFirst()) {
             final String _tmpId;
             _tmpId = _cursor.getString(_cursorIndexOfId);
+            final String _tmpAgencyId;
+            if (_cursor.isNull(_cursorIndexOfAgencyId)) {
+              _tmpAgencyId = null;
+            } else {
+              _tmpAgencyId = _cursor.getString(_cursorIndexOfAgencyId);
+            }
             final String _tmpEmail;
             _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
             final String _tmpName;
@@ -446,7 +501,7 @@ public final class UsersDao_Impl implements UsersDao {
             } else {
               _tmpDeviceId = _cursor.getString(_cursorIndexOfDeviceId);
             }
-            _result = new UsersTable(_tmpId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
+            _result = new UsersTable(_tmpId,_tmpAgencyId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
           } else {
             _result = null;
           }
@@ -474,6 +529,7 @@ public final class UsersDao_Impl implements UsersDao {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfAgencyId = CursorUtil.getColumnIndexOrThrow(_cursor, "agency_id");
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
@@ -493,6 +549,12 @@ public final class UsersDao_Impl implements UsersDao {
           if (_cursor.moveToFirst()) {
             final String _tmpId;
             _tmpId = _cursor.getString(_cursorIndexOfId);
+            final String _tmpAgencyId;
+            if (_cursor.isNull(_cursorIndexOfAgencyId)) {
+              _tmpAgencyId = null;
+            } else {
+              _tmpAgencyId = _cursor.getString(_cursorIndexOfAgencyId);
+            }
             final String _tmpEmail;
             _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
             final String _tmpName;
@@ -559,7 +621,7 @@ public final class UsersDao_Impl implements UsersDao {
             } else {
               _tmpDeviceId = _cursor.getString(_cursorIndexOfDeviceId);
             }
-            _result = new UsersTable(_tmpId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
+            _result = new UsersTable(_tmpId,_tmpAgencyId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
           } else {
             _result = null;
           }
@@ -585,6 +647,7 @@ public final class UsersDao_Impl implements UsersDao {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfAgencyId = CursorUtil.getColumnIndexOrThrow(_cursor, "agency_id");
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
@@ -604,6 +667,12 @@ public final class UsersDao_Impl implements UsersDao {
           if (_cursor.moveToFirst()) {
             final String _tmpId;
             _tmpId = _cursor.getString(_cursorIndexOfId);
+            final String _tmpAgencyId;
+            if (_cursor.isNull(_cursorIndexOfAgencyId)) {
+              _tmpAgencyId = null;
+            } else {
+              _tmpAgencyId = _cursor.getString(_cursorIndexOfAgencyId);
+            }
             final String _tmpEmail;
             _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
             final String _tmpName;
@@ -670,7 +739,7 @@ public final class UsersDao_Impl implements UsersDao {
             } else {
               _tmpDeviceId = _cursor.getString(_cursorIndexOfDeviceId);
             }
-            _result = new UsersTable(_tmpId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
+            _result = new UsersTable(_tmpId,_tmpAgencyId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
           } else {
             _result = null;
           }
@@ -700,6 +769,7 @@ public final class UsersDao_Impl implements UsersDao {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfAgencyId = CursorUtil.getColumnIndexOrThrow(_cursor, "agency_id");
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
@@ -719,6 +789,12 @@ public final class UsersDao_Impl implements UsersDao {
           if (_cursor.moveToFirst()) {
             final String _tmpId;
             _tmpId = _cursor.getString(_cursorIndexOfId);
+            final String _tmpAgencyId;
+            if (_cursor.isNull(_cursorIndexOfAgencyId)) {
+              _tmpAgencyId = null;
+            } else {
+              _tmpAgencyId = _cursor.getString(_cursorIndexOfAgencyId);
+            }
             final String _tmpEmail;
             _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
             final String _tmpName;
@@ -785,7 +861,7 @@ public final class UsersDao_Impl implements UsersDao {
             } else {
               _tmpDeviceId = _cursor.getString(_cursorIndexOfDeviceId);
             }
-            _result = new UsersTable(_tmpId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
+            _result = new UsersTable(_tmpId,_tmpAgencyId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
           } else {
             _result = null;
           }
@@ -813,6 +889,7 @@ public final class UsersDao_Impl implements UsersDao {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfAgencyId = CursorUtil.getColumnIndexOrThrow(_cursor, "agency_id");
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
@@ -833,6 +910,12 @@ public final class UsersDao_Impl implements UsersDao {
             final UsersTable _item;
             final String _tmpId;
             _tmpId = _cursor.getString(_cursorIndexOfId);
+            final String _tmpAgencyId;
+            if (_cursor.isNull(_cursorIndexOfAgencyId)) {
+              _tmpAgencyId = null;
+            } else {
+              _tmpAgencyId = _cursor.getString(_cursorIndexOfAgencyId);
+            }
             final String _tmpEmail;
             _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
             final String _tmpName;
@@ -899,7 +982,7 @@ public final class UsersDao_Impl implements UsersDao {
             } else {
               _tmpDeviceId = _cursor.getString(_cursorIndexOfDeviceId);
             }
-            _item = new UsersTable(_tmpId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
+            _item = new UsersTable(_tmpId,_tmpAgencyId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
             _result.add(_item);
           }
           return _result;
@@ -927,6 +1010,7 @@ public final class UsersDao_Impl implements UsersDao {
         final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
         try {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfAgencyId = CursorUtil.getColumnIndexOrThrow(_cursor, "agency_id");
           final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
@@ -947,6 +1031,12 @@ public final class UsersDao_Impl implements UsersDao {
             final UsersTable _item;
             final String _tmpId;
             _tmpId = _cursor.getString(_cursorIndexOfId);
+            final String _tmpAgencyId;
+            if (_cursor.isNull(_cursorIndexOfAgencyId)) {
+              _tmpAgencyId = null;
+            } else {
+              _tmpAgencyId = _cursor.getString(_cursorIndexOfAgencyId);
+            }
             final String _tmpEmail;
             _tmpEmail = _cursor.getString(_cursorIndexOfEmail);
             final String _tmpName;
@@ -1013,8 +1103,40 @@ public final class UsersDao_Impl implements UsersDao {
             } else {
               _tmpDeviceId = _cursor.getString(_cursorIndexOfDeviceId);
             }
-            _item = new UsersTable(_tmpId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
+            _item = new UsersTable(_tmpId,_tmpAgencyId,_tmpEmail,_tmpName,_tmpPhone,_tmpAvatarUrl,_tmpRole,_tmpCreatedAt,_tmpLastLoginAt,_tmpSubscriptionTier,_tmpIsSubscriptionActive,_tmpSubscriptionExpiresAt,_tmpMonthlyUsage,_tmpMonthlyLimit,_tmpCloudSyncEnabled,_tmpLastSyncAt,_tmpDeviceId);
             _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object getLastSyncAt(final String userId, final Continuation<? super Long> $completion) {
+    final String _sql = "SELECT last_sync_at FROM users WHERE id = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindString(_argIndex, userId);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<Long>() {
+      @Override
+      @Nullable
+      public Long call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final Long _result;
+          if (_cursor.moveToFirst()) {
+            if (_cursor.isNull(0)) {
+              _result = null;
+            } else {
+              _result = _cursor.getLong(0);
+            }
+          } else {
+            _result = null;
           }
           return _result;
         } finally {

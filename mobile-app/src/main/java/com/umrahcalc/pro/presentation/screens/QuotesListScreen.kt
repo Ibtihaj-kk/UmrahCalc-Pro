@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -150,11 +151,15 @@ fun QuotesListScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
-            FloatingActionButton(onClick = onCreateQuote) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Create Quote"
-                )
+            androidx.compose.material3.ExtendedFloatingActionButton(
+                onClick = onCreateQuote,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "Create Quote")
+                androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(8.dp))
+                Text("New Quote", fontWeight = FontWeight.Bold)
             }
         }
     ) { innerPadding ->

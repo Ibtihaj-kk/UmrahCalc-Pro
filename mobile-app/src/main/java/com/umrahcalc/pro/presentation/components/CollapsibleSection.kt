@@ -30,22 +30,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.umrahcalc.pro.presentation.theme.BorderLight
 import com.umrahcalc.pro.presentation.theme.PrimaryGreen
-import com.umrahcalc.pro.presentation.theme.SurfaceWhite
-import com.umrahcalc.pro.presentation.theme.TextPrimary
-import com.umrahcalc.pro.presentation.theme.TextSecondary
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun CollapsibleSection(
     title: String,
     icon: ImageVector,
     initiallyExpanded: Boolean = true,
+    actionContent: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     var expanded by rememberSaveable(title) { mutableStateOf(initiallyExpanded) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column {
@@ -53,7 +52,7 @@ fun CollapsibleSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { expanded = !expanded }
-                    .padding(16.dp),
+                    .padding(horizontal = 10.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -62,20 +61,25 @@ fun CollapsibleSection(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = title,
-                        fontSize = 16.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
-                Icon(
-                    imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                    contentDescription = null,
-                    tint = TextSecondary
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (actionContent != null) {
+                        actionContent()
+                    }
+                    Icon(
+                        imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             if (expanded) {
                 Divider(color = BorderLight, thickness = 1.dp)
-                Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.padding(10.dp)) {
                     content()
                 }
             }

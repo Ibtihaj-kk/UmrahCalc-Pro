@@ -43,7 +43,7 @@ class CloudSyncWorker(
             val localQuotes = quotesDao.getAllQuotesOnce()
             if (localQuotes.isNotEmpty()) {
                 Log.d(TAG, "Syncing ${localQuotes.size} quotes to Supabase")
-                val dtos = localQuotes.map { it.toDTO().apply { userId = currentUser.id } }
+                val dtos = localQuotes.map { it.toDTO().apply { agentId = currentUser.id } }
                 supabase.postgrest.from("quotes").upsert(dtos)
             }
 

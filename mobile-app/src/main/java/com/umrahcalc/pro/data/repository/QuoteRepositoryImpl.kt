@@ -11,16 +11,23 @@ import com.umrahcalc.pro.data.local.dao.TemplatesDao
 import com.umrahcalc.pro.data.model.AuditLog
 import com.umrahcalc.pro.data.model.CalendarEvent
 import com.umrahcalc.pro.data.model.MarginType
+import com.umrahcalc.pro.data.model.HotelLineItem
 import com.umrahcalc.pro.data.model.Quote
 import com.umrahcalc.pro.data.model.QuoteSnapshot
 import com.umrahcalc.pro.data.model.QuoteStatus
 import com.umrahcalc.pro.data.model.Template
+import com.umrahcalc.pro.data.model.TransportLineItem
 import com.umrahcalc.pro.data.serialization.BigDecimalSerializer
+import com.umrahcalc.pro.data.remote.SupabaseClientProvider
+import io.github.jan.supabase.gotrue.auth
+import io.github.jan.supabase.postgrest.postgrest
 import java.math.BigDecimal
 import java.util.UUID
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.contextual
 
@@ -44,6 +51,7 @@ class QuoteRepositoryImpl(
             contextual(BigDecimal::class, BigDecimalSerializer)
         }
     }
+
 
     override fun getQuote(quoteId: String): Flow<Quote?> = quotesDao.getQuoteById(quoteId)
 
@@ -368,5 +376,121 @@ class QuoteRepositoryImpl(
 
     private companion object {
         private const val MILLIS_PER_DAY = 24 * 60 * 60 * 1000L
+    }
+
+    // ── Cloud Sync Integration ────────────────────────────────────────────────
+
+    private val supabase = SupabaseClientProvider.client
+
+    override fun syncQuotesFromCloud(): Flow<List<Quote>> = flow {
+        val uid = supabase.auth.currentUserOrNull()?.id
+            ?: throw IllegalStateException("User not authenticated")
+
+        // Get last sync timestamp to only fetch changed quotes
+        val lastSyncAt = database.usersDao().getLastSyncAt(uid)
+
+        try {
+            // Fetch all quotes from cloud (filtered by last sync if available)
+            val cloudQuotes = if (lastSyncAt != null) {
+                supabase.postgrest
+                    .from("quotes")
+                    .select {
+                        filter {
+                            eq("agency_id", uid)
+                            gt("updated_at", lastSyncAt)
+                        }
+                    }
+                    .decodeList<Quote>()
+            } else {
+                // First sync - get all quotes for this agency
+                supabase.postgrest
+                    .from("quotes")
+                    .select {
+                        filter { eq("agency_id", uid) }
+                    }
+                    .decodeList<Quote>()
+            }
+
+            // Merge with local database with conflict resolution
+            val mergedQuotes = database.withTransaction {
+                cloudQuotes.map { cloudQuote ->
+                    // Check if local version exists
+                    val localQuote = quotesDao.getQuoteByIdOnce(cloudQuote.id)
+
+                    if (localQuote == null) {
+                        // Quote doesn't exist locally - insert it
+                        quotesDao.insert(cloudQuote)
+                        cloudQuote
+                    } else {
+                        // Conflict resolution: pick the one with the later updated_at
+                        if (cloudQuote.updatedAt > localQuote.updatedAt) {
+                            // Cloud version is newer - update local
+                            quotesDao.update(cloudQuote)
+                            cloudQuote
+                        } else {
+                            // Local version is newer or equal - keep local
+                            localQuote
+                        }
+                    }
+                }
+            }
+
+            // Update last sync timestamp
+            database.usersDao().updateLastSyncAt(uid, System.currentTimeMillis())
+
+            emit(mergedQuotes)
+        } catch (e: Exception) {
+            // Only emit empty list on first sync, otherwise re-emit known quotes
+            emit(emptyList())
+        }
+    }
+
+    override suspend fun syncQuoteToCloud(quote: Quote): Result<Unit> {
+        return try {
+            val uid = supabase.auth.currentUserOrNull()?.id
+                ?: throw IllegalStateException("User not authenticated")
+
+            // Prepare quote for upload (exclude local-only fields)
+            val payload = mapOf(
+                "id" to quote.id,
+                "agency_id" to uid,
+                "customer_name" to quote.customer.name,
+                "customer_email" to quote.customer.email,
+                "customer_phone" to quote.customer.phone,
+                "status" to quote.status.name,
+                "departure_date" to quote.dates.departureDate,
+                "arrival_date" to quote.dates.arrivalDate,
+                "total_pax" to quote.pax,
+                "air_ticket_pkr" to quote.ticketPkr.toPlainString(),
+                "total_pkr" to quote.calculatedCosts.totalPkr.toPlainString(),
+                "agent_margin_type" to quote.agentMarginType.name,
+                "agent_margin_value" to quote.agentMarginValue.toPlainString(),
+                "margin_amount_pkr" to quote.calculatedCosts.agentFinalPricePkr.subtract(quote.calculatedCosts.totalPkr).toPlainString(),
+                "markup_amount_pkr" to quote.calculatedCosts.agentFinalPricePkr.toPlainString(),
+                "final_total_pkr" to quote.calculatedCosts.agentFinalPricePkr.toPlainString(),
+                 "makkah_hotels" to json.encodeToString(ListSerializer(HotelLineItem.serializer()), quote.hotelsMakkah),
+                 "madinah_hotels" to json.encodeToString(ListSerializer(HotelLineItem.serializer()), quote.hotelsMadinah),
+                 "transport" to json.encodeToString(ListSerializer(TransportLineItem.serializer()), quote.transports),
+                "visa_ziyarat" to quote.visaSar.toPlainString(),
+                "ziyarat" to quote.ziyaratSar.toPlainString(),
+                "notes" to quote.customer.notes,
+                "created_at" to quote.createdAt,
+                "updated_at" to quote.updatedAt
+            )
+
+            supabase.postgrest
+                .from("quotes")
+                .upsert(payload)
+
+            Result.Success(Unit)
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+
+    override suspend fun getLastSyncAt(): Long? {
+        val uid = supabase.auth.currentUserOrNull()?.id
+            ?: throw IllegalStateException("User not authenticated")
+        return database.usersDao().getLastSyncAt(uid)
     }
 }

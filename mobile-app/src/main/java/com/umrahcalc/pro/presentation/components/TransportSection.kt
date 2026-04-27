@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -36,7 +34,6 @@ import java.math.RoundingMode
 fun TransportSection(
     transportItems: List<TransportItemUi>,
     validationErrors: List<ValidationError>,
-    onAddTransport: () -> Unit,
     onTransportTypeChange: (Int, TransportType) -> Unit,
     onTransportCostChange: (Int, String) -> Unit,
     onTransportCostPerPaxChange: (Int, String) -> Unit,
@@ -51,15 +48,15 @@ fun TransportSection(
         ValidationErrorText(
             fieldName = "transports",
             validationErrors = validationErrors,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
         )
 
         transportItems.forEachIndexed { index, transport ->
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -70,20 +67,21 @@ fun TransportSection(
                         FilterChip(
                             selected = transport.type == TransportType.PRIVATE_FIXED,
                             onClick = { onTransportTypeChange(index, TransportType.PRIVATE_FIXED) },
-                            label = { Text("PRIVATE") }
+                            label = { Text("Private") }
                         )
                         FilterChip(
                             selected = transport.type == TransportType.SHARED_PER_PERSON,
                             onClick = { onTransportTypeChange(index, TransportType.SHARED_PER_PERSON) },
-                            label = { Text("SHARED") }
+                            label = { Text("Shared") }
                         )
                     }
                     if (transportItems.size > 1) {
-                        IconButton(onClick = { onRemoveTransport(index) }) {
+                        IconButton(onClick = { onRemoveTransport(index) }, modifier = Modifier.size(32.dp)) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
                                 contentDescription = "Delete Transport",
-                                tint = MaterialTheme.colorScheme.error
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }
@@ -101,13 +99,13 @@ fun TransportSection(
                     TransportType.SHARED_PER_PERSON -> {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             NumberField(
-                                label = "Cost Per Person (SAR)",
+                                label = "Cost/Pax",
                                 value = transport.costPerPax.asText(),
                                 onValueChange = { onTransportCostPerPaxChange(index, it) },
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1.5f)
                             )
                             NumberField(
                                 label = "PAX",
@@ -125,27 +123,6 @@ fun TransportSection(
             }
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Button(
-                onClick = onAddTransport,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Icon(imageVector = Icons.Default.Add, contentDescription = "Add Transport", modifier = Modifier.padding(end = 4.dp))
-                Text("Add Row")
-            }
-            Text(
-                text = "Total: SAR ${transportTotal(transportItems).asDisplay()}",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-        }
     }
 }
 
